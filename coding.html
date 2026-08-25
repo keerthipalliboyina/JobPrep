@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JobPrep | Coding</title>
+
+    <link rel="stylesheet" href="coding.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <h2>JobPrep</h2>
+
+        </div>
+
+        <ul>
+
+            <li>
+                <a href="home.html">
+                    <i class="fa-solid fa-house"></i>
+                    Home
+                </a>
+            </li>
+
+            <li>
+                <a href="companies.html">
+                    <i class="fa-solid fa-building"></i>
+                    Companies
+                </a>
+            </li>
+
+            <li>
+                <a href="aptitude.html">
+                    <i class="fa-solid fa-calculator"></i>
+                    Apt Logic
+                </a>
+            </li>
+
+            <li class="active">
+                <a href="coding.html">
+                    <i class="fa-solid fa-code"></i>
+                    Coding
+                </a>
+            </li>
+
+            <li>
+                <a href="networking.html">
+                    <i class="fa-solid fa-network-wired"></i>
+                    Networking
+                </a>
+            </li>
+
+            <li>
+                <a href="os.html">
+                    <i class="fa-solid fa-desktop"></i>
+                    Operating System
+                </a>
+            </li>
+
+            <li>
+                <a href="sql.html">
+                    <i class="fa-solid fa-database"></i>
+                    SQL
+                </a>
+            </li>
+
+            <li>
+                <a href="oops.html">
+                    <i class="fa-solid fa-mug-hot"></i>
+                    OOPS
+                </a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="main-content">
+
+        <div class="header">
+
+            <h1>💻 Coding Preparation</h1>
+
+            <p>
+                Practice the most frequently asked coding interview problems.
+            </p>
+
+        </div>
+
+        <!-- Search -->
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="searchProblem"
+                placeholder="Search Problem..."
+                onkeyup="searchProblem()">
+
+        </div>
+
+        <!-- Topic -->
+
+        <div class="topic-select">
+
+            <label>
+
+                Select Topic
+
+            </label>
+
+            <select id="topicSelect" onchange="loadTopic()">
+
+                <option>Arrays & Hashing</option>
+
+                <option>Two Pointers</option>
+
+                <option>Sliding Window</option>
+
+                <option>Stack</option>
+
+                <option>Queue</option>
+
+                <option>Linked List</option>
+
+                <option>Binary Search</option>
+
+                <option>Trees</option>
+
+                <option>Heap</option>
+
+                <option>Graphs</option>
+
+                <option>Backtracking</option>
+
+                <option>Greedy</option>
+
+                <option>Dynamic Programming</option>
+
+                <option>Bit Manipulation</option>
+
+                <option>Math</option>
+
+                <option>Strings</option>
+
+            </select>
+
+        </div>
+
+        <!-- Progress -->
+
+        <div class="progress-card">
+
+            <h3>
+
+                Progress
+
+            </h3>
+
+            <div class="progress">
+
+                <div id="progressBar"></div>
+
+            </div>
+
+            <p id="progressText">
+
+                0 / 0 Completed
+
+            </p>
+
+        </div>
+
+        <!-- Problems -->
+
+        <div id="problemContainer">
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="codingData.js"></script>
+
+<script src="coding.js"></script>
+
+</body>
+
+</html>

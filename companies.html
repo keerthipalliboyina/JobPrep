@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobPrep - Company Preparation</title>
+
+    <link rel="stylesheet" href="companies.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- =======================
+            SIDEBAR
+    ======================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <h2>JobPrep</h2>
+
+        </div>
+
+        <ul>
+
+    <li>
+        <a href="home.html">
+            <i class="fa-solid fa-house"></i>
+            Home
+        </a>
+    </li>
+
+    <li class="active">
+        <a href="companies.html">
+            <i class="fa-solid fa-building"></i>
+            Companies
+        </a>
+    </li>
+
+    <li>
+        <a href="aptitude.html">
+            <i class="fa-solid fa-calculator"></i>
+            Apt Logic
+        </a>
+    </li>
+
+    <li>
+        <a href="coding.html">
+            <i class="fa-solid fa-code"></i>
+            Coding
+        </a>
+    </li>
+
+    <li>
+        <a href="networking.html">
+            <i class="fa-solid fa-network-wired"></i>
+            Networking
+        </a>
+    </li>
+
+    <li>
+        <a href="os.html">
+            <i class="fa-solid fa-desktop"></i>
+            Operating System
+        </a>
+    </li>
+
+    <li>
+        <a href="sql.html">
+            <i class="fa-solid fa-database"></i>
+            SQL
+        </a>
+    </li>
+
+    <li>
+        <a href="oops.html">
+            <i class="fa-solid fa-mug-hot"></i>
+            OOPS
+        </a>
+    </li>
+
+</ul>
+
+    </aside>
+
+    <!-- =======================
+            MAIN CONTENT
+    ======================== -->
+
+    <main class="main-content">
+
+        <div class="page-header">
+
+            <h1>🏢 Company Wise Preparation</h1>
+
+            <p>
+                Select your company and role to get a complete preparation roadmap.
+            </p>
+
+        </div>
+
+        <!-- =======================
+              SEARCH SECTION
+        ======================== -->
+
+        <div class="selection-card">
+
+            <div class="input-group">
+
+                <label for="companySelect">
+
+                    <i class="fa-solid fa-building"></i>
+
+                    Company Name
+
+                </label>
+
+                <select id="companySelect">
+
+                    <option value="">Select Company</option>
+
+                </select>
+
+            </div>
+
+            <div class="input-group">
+
+                <label for="roleSelect">
+
+                    <i class="fa-solid fa-user-tie"></i>
+
+                    Role
+
+                </label>
+
+                <select id="roleSelect">
+
+                    <option value="">Select Role</option>
+
+                </select>
+
+            </div>
+
+            <div class="button-area">
+
+                <button id="searchBtn">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    Search Preparation
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- =======================
+            PREPARATION DETAILS
+        ======================== -->
+
+        <div id="resultSection" class="result-section">
+
+            <div class="welcome-card">
+
+                <h2>Welcome to Company Preparation</h2>
+
+                <p>
+
+                    Choose your desired company and role.
+
+                </p>
+
+                <p>
+
+                    We'll show you:
+
+                </p>
+
+                <ul>
+
+                    <li>✅ Hiring Process</li>
+
+                    <li>✅ Eligibility Criteria</li>
+
+                    <li>✅ Required Skills</li>
+
+                    <li>✅ Interview Rounds</li>
+
+                    <li>✅ Projects to Build</li>
+
+                    <li>✅ Resources</li>
+
+                    <li>✅ Mock Tests</li>
+
+                    <li>✅ Preparation Roadmap</li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- Data Files -->
+
+<script src="companiesData.js"></script>
+
+<script src="rolePreparation.js"></script>
+
+<!-- Main JS -->
+
+<script src="companies.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JobPrep | Computer Networks</title>
+
+    <link rel="stylesheet" href="networking.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside class="sidebar">
+
+<div class="logo">
+
+<h2>JobPrep</h2>
+
+</div>
+
+<ul>
+
+<li><a href="home.html"><i class="fa-solid fa-house"></i> Home</a></li>
+
+<li><a href="companies.html"><i class="fa-solid fa-building"></i> Companies</a></li>
+
+<li><a href="aptitude.html"><i class="fa-solid fa-calculator"></i> Aptitude</a></li>
+
+<li><a href="coding.html"><i class="fa-solid fa-code"></i> Coding</a></li>
+
+<li class="active"><a href="networking.html"><i class="fa-solid fa-network-wired"></i> Networking</a></li>
+
+<li><a href="os.html"><i class="fa-solid fa-desktop"></i> Operating System</a></li>
+
+<li><a href="sql.html"><i class="fa-solid fa-database"></i> SQL</a></li>
+
+<li><a href="oops.html"><i class="fa-solid fa-mug-hot"></i> OOPS</a></li>
+
+</ul>
+
+</aside>
+
+<!-- ================= MAIN CONTENT ================= -->
+
+<main class="main-content">
+
+<div class="header">
+
+<h1>🌐 Computer Networks Preparation</h1>
+
+<p>
+
+Master Computer Networks for Product Companies and Service Companies.
+
+</p>
+
+</div>
+
+<!-- SEARCH -->
+
+<div class="search-box">
+
+<input
+type="text"
+id="searchTopic"
+placeholder="Search Networking Topic..."
+onkeyup="searchTopic()">
+
+</div>
+
+<!-- TOPICS -->
+
+<div class="topic-select">
+
+<label>
+
+Select Topic
+
+</label>
+
+<select
+id="topicSelect"
+onchange="loadTopic()">
+
+<option>Introduction to Computer Networks</option>
+
+<option>OSI Model</option>
+
+<option>TCP/IP Model</option>
+
+<option>IP Addressing</option>
+
+<option>Subnetting</option>
+
+<option>MAC Address</option>
+
+<option>Routing</option>
+
+<option>Switching</option>
+
+<option>TCP</option>
+
+<option>UDP</option>
+
+<option>HTTP & HTTPS</option>
+
+<option>DNS</option>
+
+<option>DHCP</option>
+
+<option>FTP</option>
+
+<option>Email Protocols</option>
+
+<option>Network Security</option>
+
+<option>Common Protocols</option>
+
+<option>Important Ports</option>
+
+<option>Network Commands</option>
+
+<option>Interview Questions</option>
+
+</select>
+
+</div>
+
+
+
+<!-- TOPICS -->
+
+<div id="topicContainer">
+
+</div>
+
+</main>
+
+</div>
+
+<script src="networkingData.js"></script>
+
+<script src="networking.js"></script>
+
+</body>
+
+</html>

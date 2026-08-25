@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>JobPrep | SQL</title>
+
+    <link rel="stylesheet" href="sql.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside class="sidebar">
+
+<div class="logo">
+
+<h2>JobPrep</h2>
+
+</div>
+
+<ul>
+
+<li><a href="home.html"><i class="fa-solid fa-house"></i> Home</a></li>
+
+<li><a href="companies.html"><i class="fa-solid fa-building"></i> Companies</a></li>
+
+<li><a href="aptitude.html"><i class="fa-solid fa-calculator"></i> Aptitude</a></li>
+
+<li><a href="coding.html"><i class="fa-solid fa-code"></i> Coding</a></li>
+
+<li><a href="networking.html"><i class="fa-solid fa-network-wired"></i> Networking</a></li>
+
+<li><a href="os.html"><i class="fa-solid fa-desktop"></i> Operating System</a></li>
+
+<li class="active"><a href="sql.html"><i class="fa-solid fa-database"></i> SQL</a></li>
+
+<li><a href="oops.html"><i class="fa-solid fa-mug-hot"></i> OOPS</a></li>
+
+</ul>
+
+</aside>
+
+<!-- ================= MAIN ================= -->
+
+<main class="main-content">
+
+<div class="header">
+
+<h1>🛢 SQL Preparation</h1>
+
+<p>
+
+Master SQL from Basic to Advanced for Placements.
+
+</p>
+
+</div>
+
+<!-- SEARCH -->
+
+<div class="search-box">
+
+<input
+
+type="text"
+
+id="searchTopic"
+
+placeholder="Search SQL Topic..."
+
+onkeyup="searchTopic()">
+
+</div>
+
+<!-- TOPIC SELECT -->
+
+<div class="topic-select">
+
+<label>
+
+Select SQL Topic
+
+</label>
+
+<select
+
+id="topicSelect"
+
+onchange="loadTopic()">
+
+<option>Introduction to SQL</option>
+
+<option>DDL Commands</option>
+
+<option>DML Commands</option>
+
+<option>DCL Commands</option>
+
+<option>TCL Commands</option>
+
+<option>Constraints</option>
+
+<option>SELECT Statement</option>
+
+<option>WHERE Clause</option>
+
+<option>ORDER BY</option>
+
+<option>GROUP BY</option>
+
+<option>HAVING</option>
+
+<option>Aggregate Functions</option>
+
+<option>String Functions</option>
+
+<option>Date Functions</option>
+
+<option>Joins</option>
+
+<option>Subqueries</option>
+
+<option>Views</option>
+
+<option>Indexes</option>
+
+<option>Stored Procedures</option>
+
+<option>Triggers</option>
+
+<option>Window Functions</option>
+
+<option>CTE</option>
+
+<option>Interview Questions</option>
+
+</select>
+
+</div>
+
+<!-- SQL CONTENT -->
+
+<div id="topicContainer">
+
+</div>
+
+</main>
+
+</div>
+
+<script src="sqlData.js"></script>
+
+<script src="sql.js"></script>
+
+</body>
+
+</html>

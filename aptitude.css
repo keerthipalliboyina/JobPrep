@@ -1,0 +1,370 @@
+/* ==========================
+   GOOGLE FONT
+========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f4f7fc;
+}
+
+/* ==========================
+   LAYOUT
+========================== */
+
+.container{
+
+    display:flex;
+
+}
+
+/* ==========================
+   SIDEBAR
+========================== */
+
+/* ==========================
+   LAYOUT
+========================== */
+
+body{
+    margin:0;
+    font-family:Poppins,sans-serif;
+    background:#f4f7fc;
+}
+
+.container{
+    display:flex;
+}
+
+/* ==========================
+   SIDEBAR
+========================== */
+
+.sidebar{
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    width:280px;
+
+    height:100vh;
+
+    background:#1E3A8A;
+
+    overflow-y:auto;
+
+}
+
+.logo{
+
+    text-align:center;
+
+    margin-bottom:30px;
+
+}
+
+.logo h2{
+
+    color:white;
+
+}
+
+.sidebar ul{
+
+    list-style:none;
+
+    padding:0;
+
+    margin:0;
+
+}
+
+.sidebar ul li{
+
+    margin:8px 15px;
+
+}
+
+.sidebar ul li a{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    color:white;
+
+    text-decoration:none;
+
+    padding:12px 15px;
+
+    border-radius:8px;
+
+    transition:.3s;
+
+}
+
+/* Hover */
+
+.sidebar ul li a:hover{
+
+    background:#2563EB;
+
+}
+
+/* Active Page */
+
+.sidebar ul li.active a{
+
+    background:white;
+
+    color:#1E3A8A;
+
+    font-weight:600;
+
+}
+
+/* ==========================
+   MAIN CONTENT
+========================== */
+
+.main-content{
+
+    margin-left:280px;   /* Same width as sidebar */
+
+    width:calc(100% - 280px);
+
+    padding:35px;
+
+    min-height:100vh;
+
+}
+
+.main-content{
+
+    margin-left:280px !important;
+
+    width:calc(100% - 280px);
+
+    padding:40px;
+
+}
+/* ==========================
+   SEARCH
+========================== */
+
+.search-box{
+    display:flex;
+    gap:10px;
+    margin-bottom:30px;
+}
+
+.search-box input{
+    flex:1;
+    padding:14px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:16px;
+}
+
+.search-box button{
+    background:#2563EB;
+    color:white;
+    border:none;
+    padding:14px 20px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.search-box button:hover{
+    background:#1E3A8A;
+}
+
+/* ==========================
+   CATEGORY BUTTONS
+========================== */
+
+.category-buttons{
+    display:flex;
+    gap:15px;
+    margin-bottom:30px;
+    flex-wrap:wrap;
+}
+
+.category-buttons button{
+    background:white;
+    color:#2563EB;
+    border:2px solid #2563EB;
+    padding:12px 20px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:15px;
+    transition:.3s;
+}
+
+.category-buttons button:hover{
+    background:#2563EB;
+    color:white;
+}
+
+/* ==========================
+   TOPIC CARD
+========================== */
+
+.topic-card{
+    background:white;
+    border-radius:12px;
+    padding:25px;
+    margin-bottom:25px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    transition:.3s;
+}
+
+.topic-card:hover{
+    transform:translateY(-5px);
+}
+
+.topic-card h2{
+    color:#2563EB;
+    margin-bottom:15px;
+}
+
+.topic-card h3{
+    margin-top:20px;
+    margin-bottom:10px;
+    color:#333;
+}
+
+.topic-card ul{
+    margin-left:20px;
+}
+
+.topic-card li{
+    margin:8px 0;
+}
+
+/* ==========================
+   BUTTONS
+========================== */
+
+.button-group{
+    margin-top:25px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.button-group button{
+    border:none;
+    padding:10px 16px;
+    border-radius:6px;
+    cursor:pointer;
+    color:white;
+    transition:.3s;
+}
+
+.youtube{
+    background:#FF0000;
+}
+
+.notes{
+    background:#28A745;
+}
+
+.practice{
+    background:#FF9800;
+}
+
+.quiz{
+    background:#6F42C1;
+}
+
+.complete{
+    background:#2563EB;
+}
+
+.button-group button:hover{
+    opacity:.9;
+}
+
+/* ==========================
+   FORMULA BOX
+========================== */
+
+.formula-box{
+
+    background:#F8FAFC;
+
+    border-left:5px solid #2563EB;
+
+    padding:15px;
+
+    margin-top:15px;
+
+    border-radius:6px;
+
+}
+
+.formula-box p{
+
+    margin:8px 0;
+
+}
+
+/* ==========================
+   TRICKS BOX
+========================== */
+
+.trick-box{
+
+    background:#FFF9E6;
+
+    border-left:5px solid orange;
+
+    padding:15px;
+
+    margin-top:15px;
+
+    border-radius:6px;
+
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+
+@media(max-width:768px){
+
+.sidebar{
+    display:none;
+}
+
+.main{
+    margin-left:0;
+    padding:20px;
+}
+
+.search-box{
+    flex-direction:column;
+}
+
+.category-buttons{
+    flex-direction:column;
+}
+
+.button-group{
+    flex-direction:column;
+}
+
+}

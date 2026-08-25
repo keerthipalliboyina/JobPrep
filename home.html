@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobPrep - Home</title>
+
+    <link rel="stylesheet" href="home.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>JobPrep</h2>
+        </div>
+
+        <ul>
+
+            <li><a href="companies.html"><i class="fa-solid fa-building"></i> Companies</a></li>
+
+            <li><a href="#"><i class="fa-solid fa-calculator"></i> Apt logic</a></li>
+
+            
+
+            <li><a href="#"><i class="fa-solid fa-code"></i> Coding</a></li>
+
+
+            <li><a href="#"><i class="fa-solid fa-network-wired"></i> Networking</a></li>
+
+            <li><a href="#"><i class="fa-solid fa-desktop"></i> Operating System</a></li>
+
+            <li><a href="#"><i class="fa-solid fa-database"></i> SQL</a></li>
+
+            <li><a href="#"><i class="fa-solid fa-cube"></i> OOPS</a></li>
+
+        </ul>
+
+    </aside>
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main">
+
+        <!-- HEADER -->
+
+        <header class="header">
+
+            <div class="left-header">
+
+                <h2>Home</h2>
+
+                <a href="#">Discover</a>
+
+            </div>
+
+            <div class="profile-menu">
+
+                <button id="profileBtn" class="profile-btn">
+
+                    <i class="fa-solid fa-user"></i>
+
+                    <span id="username"></span>
+
+                    <i class="fa-solid fa-chevron-down"></i>
+
+                </button>
+
+                <div id="dropdown" class="dropdown">
+
+                    <a href="profile.html">
+                        <i class="fa-solid fa-user"></i> Profile
+                    </a>
+
+                    <a href="#" onclick="logout()">
+                        <i class="fa-solid fa-right-from-bracket"></i> Logout
+                    </a>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- Welcome -->
+
+        <section class="welcome">
+
+            <h1>Welcome, <span id="welcome"></span> 👋</h1>
+
+        </section>
+
+        <!-- Dashboard -->
+
+        <section class="dashboard">
+
+            <!-- Left -->
+
+            <div class="left-content">
+
+                <!-- Interview Questions -->
+
+                <div class="card">
+
+                    <h2>🔥 Top Interview Questions</h2>
+
+                    <ul>
+
+                        <li>Tell me about yourself.</li>
+
+                        <li>Explain your project.</li>
+
+                        <li>Difference between Process & Thread.</li>
+
+                        <li>What is OOPS?</li>
+
+                        <li>Explain DBMS Normalization.</li>
+
+                    </ul>
+
+                </div>
+
+                <!-- Practice -->
+
+                <div class="card">
+
+                    <h2>📝 Practice Tests</h2>
+
+                    <button id="aptitudeBtn">Aptitude Test</button>
+
+                    <button id="codingBtn">Coding Test</button>
+
+                    <button id="quizBtn">Technical Quiz</button>
+
+                </div>
+
+            </div>
+
+            <!-- Right -->
+
+            <div class="right-content">
+
+                <div class="card">
+
+    <h2>📅 Calendar</h2>
+
+    <p><strong>Date:</strong> <span id="todayDate"></span></p>
+
+    <p><strong>Day:</strong> <span id="todayDay"></span></p>
+
+    <hr>
+
+    <h3>🎯 Today's Goals</h3>
+
+    <div class="goal-input">
+
+        <input
+            type="text"
+            id="goalInput"
+            placeholder="Enter a new goal..."
+        >
+        
+        <button onclick="addGoal()">➕ Add</button>
+
+    </div>
+
+    <ul id="goalList"></ul>
+
+</div>
+
+            </div>
+
+        </section>
+
+        <!-- Quote -->
+
+        <section class="quote-card">
+
+            <p id="quote"></p>
+
+        </section>
+        
+
+    </main>
+
+</div>
+
+<script src="home.js"></script>
+
+</body>
+
+</html>
