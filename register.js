@@ -1,28 +1,133 @@
-document.getElementById("registerForm")
-.addEventListener("submit",function(e){
+import { auth } from "./firebase.js";
 
-e.preventDefault();
+import {
+    createUserWithEmailAndPassword,
+    updateProfile
+} from "https://www.gstatic.com/firebasejs/12.17.1/firebase-auth.js";
 
-const name=document.getElementById("name").value;
 
-const email=document.getElementById("email").value;
+const registerForm =
+    document.getElementById("registerForm");
 
-const password=document.getElementById("password").value;
 
-const user={
+registerForm.addEventListener("submit", async function(e) {
 
-name:name,
+    e.preventDefault();
 
-email:email,
 
-password:password
+    const name =
+        document.getElementById("registerName")
+        .value
+        .trim();
 
-};
 
-localStorage.setItem("user",JSON.stringify(user));
+    const email =
+        document.getElementById("registerEmail")
+        .value
+        .trim();
 
-alert("Registration Successful");
 
-window.location.href="login.html";
+    const password =
+        document.getElementById("registerPassword")
+        .value;
+
+
+    const confirmPassword =
+        document.getElementById("confirmPassword")
+        .value;
+
+
+    // Check password match
+
+    if (password !== confirmPassword) {
+
+        alert("Passwords do not match.");
+
+        return;
+
+    }
+
+
+    // Check password length
+
+    if (password.length < 6) {
+
+        alert("Password must contain at least 6 characters.");
+
+        return;
+
+    }
+
+
+    try {
+
+        // Create Firebase account
+
+        const userCredential =
+            await createUserWithEmailAndPassword(
+                auth,
+                email,
+                password
+            );
+
+
+        // Save user's name in Firebase
+
+        await updateProfile(
+            userCredential.user,
+            {
+                displayName: name
+            }
+        );
+
+
+        alert("Account created successfully!");
+
+
+        // Go to home page
+
+        window.location.href = "home.html";
+
+
+    }
+
+    catch (error) {
+
+        console.error(error);
+
+
+        if (error.code === "auth/email-already-in-use") {
+
+            alert(
+                "This email is already registered. Please login."
+            );
+
+        }
+
+        else if (error.code === "auth/invalid-email") {
+
+            alert(
+                "Please enter a valid email address."
+            );
+
+        }
+
+        else if (error.code === "auth/weak-password") {
+
+            alert(
+                "Password is too weak. Use at least 6 characters."
+            );
+
+        }
+
+        else {
+
+            alert(
+                "Registration failed. Please try again."
+            );
+
+        }
+
+    }
 
 });

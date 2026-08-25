@@ -1,29 +1,76 @@
-document.getElementById("loginForm").addEventListener("submit", function (e) {
+import { auth } from "./firebase.js";
+
+import {
+    signInWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/12.17.1/firebase-auth.js";
+
+
+const loginForm = document.getElementById("loginForm");
+
+
+loginForm.addEventListener("submit", async function(e) {
 
     e.preventDefault();
 
-    const email = document.getElementById("loginEmail").value.trim();
-    const password = document.getElementById("loginPassword").value.trim();
+    const email =
+        document.getElementById("loginEmail")
+        .value
+        .trim();
 
-    const storedUser = JSON.parse(localStorage.getItem("user"));
+    const password =
+        document.getElementById("loginPassword")
+        .value;
 
-    if (
-        storedUser &&
-        email === storedUser.email &&
-        password === storedUser.password
-    ) {
 
-        // Store login status
-        localStorage.setItem("isLoggedIn", "true");
+    try {
+
+        await signInWithEmailAndPassword(
+            auth,
+            email,
+            password
+        );
 
         alert("Login Successful!");
 
-        // Redirect to Home Dashboard
         window.location.href = "home.html";
 
-    } else {
+    }
 
-        alert("Invalid Email or Password!");
+    catch(error) {
+
+        console.error(error);
+
+        if (
+            error.code === "auth/invalid-credential"
+        ) {
+
+            alert("Invalid email or password.");
+
+        }
+
+        else if (
+            error.code === "auth/user-not-found"
+        ) {
+
+            alert("No account found with this email.");
+
+        }
+
+        else if (
+            error.code === "auth/wrong-password"
+        ) {
+
+            alert("Incorrect password.");
+
+        }
+
+        else {
+
+            alert(
+                "Login failed. Please check your details."
+            );
+
+        }
 
     }
 
