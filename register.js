@@ -1,133 +1,121 @@
-import { auth } from "./firebase.js";
+import { auth, db, createUserWithEmailAndPassword, updateProfile, doc, setDoc, serverTimestamp } from "./firebase.js";
+import { initAuthGuard } from "./auth-guard.js";
 
-import {
-    createUserWithEmailAndPassword,
-    updateProfile
-} from "https://www.gstatic.com/firebasejs/12.17.1/firebase-auth.js";
+// Redirect if already logged in
+initAuthGuard({
+    requireAuth: false,
+    redirectIfAuth: true
+});
 
+const registerForm = document.getElementById("registerForm");
+const registerName = document.getElementById("registerName");
+const registerEmail = document.getElementById("registerEmail");
+const registerPassword = document.getElementById("registerPassword");
+const confirmPassword = document.getElementById("confirmPassword");
+const submitBtn = document.getElementById("registerSubmitBtn");
+const btnText = document.getElementById("btnText");
+const alertBox = document.getElementById("alertBox");
 
-const registerForm =
-    document.getElementById("registerForm");
+function showAlert(message, type = "error") {
+    alertBox.textContent = message;
+    alertBox.style.display = "block";
+    if (type === "error") {
+        alertBox.style.background = "#fef2f2";
+        alertBox.style.color = "#b91c1c";
+        alertBox.style.border = "1px solid #fecaca";
+    } else {
+        alertBox.style.background = "#f0fdf4";
+        alertBox.style.color = "#15803d";
+        alertBox.style.border = "1px solid #bbf7d0";
+    }
+    alertBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
 
+function clearAlert() {
+    alertBox.textContent = "";
+    alertBox.style.display = "none";
+}
 
 registerForm.addEventListener("submit", async function(e) {
-
     e.preventDefault();
+    clearAlert();
 
+    const name = registerName.value.trim();
+    const email = registerEmail.value.trim();
+    const password = registerPassword.value;
+    const confirm = confirmPassword.value;
 
-    const name =
-        document.getElementById("registerName")
-        .value
-        .trim();
-
-
-    const email =
-        document.getElementById("registerEmail")
-        .value
-        .trim();
-
-
-    const password =
-        document.getElementById("registerPassword")
-        .value;
-
-
-    const confirmPassword =
-        document.getElementById("confirmPassword")
-        .value;
-
-
-    // Check password match
-
-    if (password !== confirmPassword) {
-
-        alert("Passwords do not match.");
-
+    if (!name || !email || !password || !confirm) {
+        showAlert("Please fill in all fields.");
         return;
-
     }
 
-
-    // Check password length
+    if (password !== confirm) {
+        showAlert("Passwords do not match. Please re-enter.");
+        return;
+    }
 
     if (password.length < 6) {
-
-        alert("Password must contain at least 6 characters.");
-
+        showAlert("Password must contain at least 6 characters.");
         return;
-
     }
 
+    submitBtn.disabled = true;
+    btnText.textContent = "Creating Account...";
 
     try {
+        // 1. Create Firebase Auth user
+        const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+        const user = userCredential.user;
 
-        // Create Firebase account
+        // 2. Update display name in Firebase Auth
+        await updateProfile(user, {
+            displayName: name
+        });
 
-        const userCredential =
-            await createUserWithEmailAndPassword(
-                auth,
-                email,
-                password
-            );
+        // 3. Initialize Firestore profile document
+        try {
+            const userDocRef = doc(db, "users", user.uid);
+            await setDoc(userDocRef, {
+                uid: user.uid,
+                name: name,
+                email: email,
+                photoURL: "",
+                college: "",
+                branch: "",
+                year: "",
+                cgpa: "",
+                skills: "",
+                company: "",
+                role: "",
+                createdAt: serverTimestamp(),
+                updatedAt: serverTimestamp()
+            });
+        } catch (dbErr) {
+            console.warn("Could not create Firestore doc immediately:", dbErr);
+        }
 
+        showAlert("Account created successfully! Redirecting...", "success");
+        setTimeout(() => {
+            window.location.replace("home.html");
+        }, 500);
 
-        // Save user's name in Firebase
+    } catch (error) {
+        console.error("Registration Error:", error);
+        submitBtn.disabled = false;
+        btnText.textContent = "Create Account";
 
-        await updateProfile(
-            userCredential.user,
-            {
-                displayName: name
-            }
-        );
-
-
-        alert("Account created successfully!");
-
-
-        // Go to home page
-
-        window.location.href = "home.html";
-
-
-    }
-
-    catch (error) {
-
-        console.error(error);
-
-
+        let errorMsg = "Registration failed. Please try again.";
         if (error.code === "auth/email-already-in-use") {
-
-            alert(
-                "This email is already registered. Please login."
-            );
-
+            errorMsg = "This email is already registered. Please login.";
+        } else if (error.code === "auth/invalid-email") {
+            errorMsg = "Please enter a valid email address.";
+        } else if (error.code === "auth/weak-password") {
+            errorMsg = "Password is too weak. Please use at least 6 characters.";
+        } else if (error.code === "auth/network-request-failed") {
+            errorMsg = "Network error. Please check your internet connection.";
         }
 
-        else if (error.code === "auth/invalid-email") {
-
-            alert(
-                "Please enter a valid email address."
-            );
-
-        }
-
-        else if (error.code === "auth/weak-password") {
-
-            alert(
-                "Password is too weak. Use at least 6 characters."
-            );
-
-        }
-
-        else {
-
-            alert(
-                "Registration failed. Please try again."
-            );
-
-        }
-
+        showAlert(errorMsg, "error");
     }
-
 });

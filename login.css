@@ -1,95 +1,249 @@
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Arial;
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
 }
 
-body{
-
-display:flex;
-
-justify-content:center;
-
-align-items:center;
-
-height:100vh;
-
-background:#2563eb;
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f4f7fc;
+    padding: 20px;
 }
 
-.container{
-
-background:white;
-
-padding:40px;
-
-border-radius:10px;
-
-width:350px;
-
-box-shadow:0 0 10px rgba(0,0,0,.2);
-
+.container {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
 }
 
-h2{
-
-text-align:center;
-
-margin-bottom:20px;
-
+.brand-header {
+    text-align: center;
+    margin-bottom: 24px;
 }
 
-input{
-
-width:100%;
-
-padding:12px;
-
-margin:10px 0;
-
-border:1px solid #ccc;
-
-border-radius:5px;
-
+.brand-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 24px;
+    font-weight: 700;
+    color: #2563eb;
+    text-decoration: none;
+    margin-bottom: 8px;
 }
 
-button{
-
-width:100%;
-
-padding:12px;
-
-background:#2563eb;
-
-color:white;
-
-border:none;
-
-border-radius:5px;
-
-cursor:pointer;
-
+.container h2 {
+    text-align: center;
+    color: #1e3a8a;
+    font-size: 28px;
+    margin-bottom: 6px;
 }
 
-button:hover{
-
-background:#1d4ed8;
-
+.subtitle {
+    text-align: center;
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 24px;
 }
 
-p{
-
-margin-top:20px;
-
-text-align:center;
-
+.alert-box {
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-bottom: 18px;
+    display: none;
 }
 
-a{
+.alert-box.error {
+    display: block;
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
 
-text-decoration:none;
+.alert-box.success {
+    display: block;
+    background: #f0fdf4;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+}
 
-color:#2563eb;
+.form-group {
+    margin-bottom: 18px;
+}
 
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #334155;
+}
+
+input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    transition: 0.2s;
+    background: #fff;
+}
+
+input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.form-extras {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+}
+
+.forgot-link {
+    font-size: 13px;
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.forgot-link:hover {
+    text-decoration: underline;
+}
+
+button[type="submit"] {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+button[type="submit"]:hover {
+    background: #1d4ed8;
+}
+
+button[type="submit"]:disabled {
+    background: #93c5fd;
+    cursor: not-allowed;
+}
+
+.login-text {
+    text-align: center;
+    margin-top: 22px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.login-text a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-text a:hover {
+    text-decoration: underline;
+}
+
+.back-home {
+    text-align: center;
+    margin-top: 14px;
+}
+
+.back-home a {
+    font-size: 13px;
+    color: #94a3b8;
+    text-decoration: none;
+}
+
+.back-home a:hover {
+    color: #64748b;
+}
+
+/* Modal for Forgot Password */
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(15, 23, 42, 0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    max-width: 400px;
+    width: 100%;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+}
+
+.modal-content h3 {
+    color: #1e293b;
+    margin-bottom: 8px;
+}
+
+.modal-content p {
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 16px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.modal-actions button {
+    flex: 1;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+}
+
+.modal-actions .cancel-btn {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.modal-actions .submit-btn {
+    background: #2563eb;
+    color: white;
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 28px 20px;
+    }
 }

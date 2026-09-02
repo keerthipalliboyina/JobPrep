@@ -2,18 +2,13 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>JobPrep | Aptitude</title>
+    <title>JobPrep | Aptitude & Reasoning</title>
 
     <link rel="stylesheet" href="aptitude.css">
-
-    <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body>
@@ -25,67 +20,18 @@
     <aside class="sidebar">
 
         <div class="logo">
-            <h2>JobPrep</h2>
+            <h2><i class="fa-solid fa-graduation-cap"></i> JobPrep</h2>
         </div>
 
         <ul>
-
-            <li>
-                <a href="home.html">
-                    <i class="fa-solid fa-house"></i>
-                    Home
-                </a>
-            </li>
-
-            <li>
-                <a href="companies.html">
-                    <i class="fa-solid fa-building"></i>
-                    Companies
-                </a>
-            </li>
-
-            <li class="active">
-                <a href="aptitude.html">
-                    <i class="fa-solid fa-calculator"></i>
-                    Aptitude
-                </a>
-            </li>
-
-            <li>
-                <a href="coding.html">
-                    <i class="fa-solid fa-code"></i>
-                    Coding
-                </a>
-            </li>
-
-            <li>
-                <a href="networking.html">
-                    <i class="fa-solid fa-network-wired"></i>
-                    Networking
-                </a>
-            </li>
-
-            <li>
-                <a href="os.html">
-                    <i class="fa-solid fa-desktop"></i>
-                    Operating System
-                </a>
-            </li>
-
-            <li>
-                <a href="sql.html">
-                    <i class="fa-solid fa-database"></i>
-                    SQL
-                </a>
-            </li>
-
-            <li>
-                <a href="oops.html">
-                    <i class="fa-solid fa-mug-hot"></i>
-                    OOPS
-                </a>
-            </li>
-
+            <li><a href="home.html"><i class="fa-solid fa-house"></i> Home</a></li>
+            <li><a href="companies.html"><i class="fa-solid fa-building"></i> Companies</a></li>
+            <li class="active"><a href="aptitude.html"><i class="fa-solid fa-calculator"></i> Aptitude</a></li>
+            <li><a href="coding.html"><i class="fa-solid fa-code"></i> Coding</a></li>
+            <li><a href="networking.html"><i class="fa-solid fa-network-wired"></i> Networking</a></li>
+            <li><a href="os.html"><i class="fa-solid fa-desktop"></i> Operating System</a></li>
+            <li><a href="sql.html"><i class="fa-solid fa-database"></i> SQL</a></li>
+            <li><a href="oops.html"><i class="fa-solid fa-mug-hot"></i> OOPS</a></li>
         </ul>
 
     </aside>
@@ -94,74 +40,75 @@
 
     <main class="main-content">
 
-        <!-- Heading -->
+        <!-- HEADER -->
+        <header class="header">
+            <div class="left-header">
+                <button id="sidebarToggle" class="sidebar-toggle-btn" aria-label="Toggle Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <h2>📚 Aptitude & Reasoning Preparation</h2>
+            </div>
 
-        <h1>📚 Aptitude Preparation</h1>
+            <div class="profile-menu">
+                <button id="profileBtn" class="profile-btn">
+                    <i class="fa-solid fa-user-circle"></i>
+                    <span id="username">Student</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div id="dropdown" class="dropdown">
+                    <a href="profile.html"><i class="fa-solid fa-user"></i> Profile</a>
+                    <a href="#" class="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+                </div>
+            </div>
+        </header>
 
         <p class="subtitle">
-
-            Master Quantitative Aptitude, Logical Reasoning and Verbal Ability.
-
+            Master Quantitative Aptitude, Logical Reasoning, and Verbal Ability with formulas, shortcut tricks, and practice tests.
         </p>
 
+        <!-- Category Buttons / Tabs -->
+        <div class="category-buttons">
+            <button class="cat-btn active" onclick="loadCategory('Quantitative Aptitude')">
+                <i class="fa-solid fa-calculator"></i> Quantitative Aptitude
+            </button>
+            <button class="cat-btn" onclick="loadCategory('Logical Reasoning')">
+                <i class="fa-solid fa-puzzle-piece"></i> Logical Reasoning
+            </button>
+            <button class="cat-btn" onclick="loadCategory('Verbal Ability')">
+                <i class="fa-solid fa-book-open"></i> Verbal Ability
+            </button>
+        </div>
+
         <!-- Search Box -->
-
         <div class="search-box">
-
+            <i class="fa-solid fa-magnifying-glass"></i>
             <input
                 type="text"
                 id="searchTopic"
-                placeholder="Search Topic...">
-
-            <button onclick="searchTopic()">
-
-                <i class="fa-solid fa-magnifying-glass"></i>
-
-                Search
-
-            </button>
-
+                placeholder="Search aptitude topics, formulas, tricks..."
+                onkeyup="searchTopic()">
         </div>
 
-        <!-- Category Buttons -->
-
-        <div class="category-buttons">
-
-            <button onclick="loadCategory('Quantitative Aptitude')">
-
-                📊 Quantitative
-
-            </button>
-
-            <button onclick="loadCategory('Logical Reasoning')">
-
-                🧩 Logical
-
-            </button>
-
-            <button onclick="loadCategory('Verbal Ability')">
-
-                📝 Verbal
-
-            </button>
-
-        </div>
-
-        <!-- Dynamic Topics -->
-
-        <div id="topicContainer">
-
-        </div>
+        <!-- Dynamic Topics Container -->
+        <div id="topicContainer"></div>
 
     </main>
 
 </div>
 
-<!-- ================= JS ================= -->
+<!-- Interactive Notes Modal -->
+<div id="notesModal" class="modal-backdrop">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="notesModalTitle">Aptitude Notes</h3>
+            <button type="button" class="close-modal-btn" id="closeNotesModal">&times;</button>
+        </div>
+        <div class="modal-body" id="notesModalBody"></div>
+    </div>
+</div>
 
 <script src="aptitudeData.js"></script>
-
-<script src="aptitude.js"></script>
+<script type="module" src="aptitude.js"></script>
 
 </body>
 

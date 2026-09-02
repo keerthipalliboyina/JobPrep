@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobPrep | Operating Systems</title>
+
+    <link rel="stylesheet" href="os.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2><i class="fa-solid fa-graduation-cap"></i> JobPrep</h2>
+        </div>
+
+        <ul>
+            <li><a href="home.html"><i class="fa-solid fa-house"></i> Home</a></li>
+            <li><a href="companies.html"><i class="fa-solid fa-building"></i> Companies</a></li>
+            <li><a href="aptitude.html"><i class="fa-solid fa-calculator"></i> Aptitude</a></li>
+            <li><a href="coding.html"><i class="fa-solid fa-code"></i> Coding</a></li>
+            <li><a href="networking.html"><i class="fa-solid fa-network-wired"></i> Networking</a></li>
+            <li class="active"><a href="os.html"><i class="fa-solid fa-desktop"></i> Operating System</a></li>
+            <li><a href="sql.html"><i class="fa-solid fa-database"></i> SQL</a></li>
+            <li><a href="oops.html"><i class="fa-solid fa-mug-hot"></i> OOPS</a></li>
+        </ul>
+
+    </aside>
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="header">
+            <div class="left-header">
+                <button id="sidebarToggle" class="sidebar-toggle-btn" aria-label="Toggle Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <h2>💻 Operating Systems Preparation</h2>
+            </div>
+
+            <div class="profile-menu">
+                <button id="profileBtn" class="profile-btn">
+                    <i class="fa-solid fa-user-circle"></i>
+                    <span id="username">Student</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div id="dropdown" class="dropdown">
+                    <a href="profile.html"><i class="fa-solid fa-user"></i> Profile</a>
+                    <a href="#" class="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+                </div>
+            </div>
+        </header>
+
+        <p class="subtitle">
+            Master OS concepts, CPU scheduling, Memory Management, Deadlocks, and System Calls for Campus Placements.
+        </p>
+
+        <!-- SEARCH & SELECT -->
+        <div class="controls-bar">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input
+                    type="text"
+                    id="searchTopic"
+                    placeholder="Search OS Topic or Concept..."
+                    onkeyup="searchTopic()">
+            </div>
+
+            <div class="topic-select">
+                <label for="topicSelect">Select OS Topic:</label>
+                <select id="topicSelect" onchange="loadTopic()">
+                    <option>Introduction to Operating Systems</option>
+                    <option>Processes & Process Management</option>
+                    <option>Threads & Multithreading</option>
+                    <option>CPU Scheduling Algorithms</option>
+                    <option>Process Synchronization</option>
+                    <option>Deadlock</option>
+                    <option>Memory Management</option>
+                    <option>Virtual Memory & Paging</option>
+                    <option>Page Replacement Algorithms</option>
+                    <option>Disk Scheduling</option>
+                    <option>System Calls & IPC</option>
+                    <option>Common OS Interview Questions</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- TOPIC CARDS CONTAINER -->
+        <div id="topicContainer"></div>
+
+    </main>
+
+</div>
+
+<!-- Interactive Notes Modal -->
+<div id="notesModal" class="modal-backdrop">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="notesModalTitle">Topic Notes</h3>
+            <button type="button" class="close-modal-btn" id="closeNotesModal">&times;</button>
+        </div>
+        <div class="modal-body" id="notesModalBody"></div>
+    </div>
+</div>
+
+<script src="osData.js"></script>
+<script type="module" src="os.js"></script>
+
+</body>
+
+</html>

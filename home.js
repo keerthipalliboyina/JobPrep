@@ -1,282 +1,204 @@
-// ===============================
-// CHECK LOGIN
-// ===============================
+import { initAuthGuard, showToast } from "./auth-guard.js";
+import { db, doc, getDoc, setDoc, serverTimestamp } from "./firebase.js";
 
-if (localStorage.getItem("isLoggedIn") !== "true") {
-    window.location.href = "login.html";
-}
+let currentUid = null;
+let goals = [];
 
-// ===============================
-// USER DETAILS
-// ===============================
-
-const user = JSON.parse(localStorage.getItem("user"));
-
-if (user) {
-    document.getElementById("welcome").innerText = user.name;
-    document.getElementById("username").innerText = user.name;
-}
+// Initialize Auth Guard
+initAuthGuard({
+    requireAuth: true,
+    redirectIfAuth: false,
+    onUserReady: async (user, profile) => {
+        if (user) {
+            currentUid = user.uid;
+            await loadUserGoals(user.uid);
+        }
+    }
+});
 
 // ===============================
 // DAILY QUOTES
 // ===============================
 
 const quotes = [
-
     "Success is the sum of small efforts, repeated every day.",
-
     "Dream big. Start small. Act now.",
-
     "Practice today, achieve tomorrow.",
-
     "Consistency beats talent when talent doesn't work hard.",
-
     "Believe in yourself and keep moving forward.",
-
     "Every expert was once a beginner.",
-
     "Small progress each day adds up to big success.",
-
     "Stay focused and never stop learning.",
-
     "Practice makes progress, not perfection.",
-
     "Every day is another opportunity to improve."
-
 ];
 
-let currentQuote = 0;
+let currentQuoteIndex = 0;
 
 function showQuote() {
-
-    document.getElementById("quote").innerText = quotes[currentQuote];
-
-    currentQuote++;
-
-    if (currentQuote >= quotes.length) {
-
-        currentQuote = 0;
-
+    const quoteEl = document.getElementById("quote");
+    if (quoteEl) {
+        quoteEl.innerText = `"${quotes[currentQuoteIndex]}"`;
+        currentQuoteIndex = (currentQuoteIndex + 1) % quotes.length;
     }
-
 }
 
 showQuote();
-
 setInterval(showQuote, 8000);
-
-// ===============================
-// PROFILE DROPDOWN
-// ===============================
-
-const profileBtn = document.getElementById("profileBtn");
-
-const dropdown = document.getElementById("dropdown");
-
-profileBtn.addEventListener("click", function (e) {
-
-    e.stopPropagation();
-
-    dropdown.style.display =
-        dropdown.style.display === "block"
-            ? "none"
-            : "block";
-
-});
-
-document.addEventListener("click", function () {
-
-    dropdown.style.display = "none";
-
-});
-
-// ===============================
-// LOGOUT
-// ===============================
-
-function logout() {
-
-    if (confirm("Do you want to logout?")) {
-
-        localStorage.removeItem("isLoggedIn");
-
-        window.location.href = "login.html";
-
-    }
-
-}
-
-// ===============================
-// PRACTICE TEST BUTTONS
-// ===============================
-
-// IMPORTANT:
-// Give IDs to ONLY the Practice Test buttons in home.html
-
-/*
-<button id="aptitudeBtn">Aptitude Test</button>
-<button id="codingBtn">Coding Test</button>
-<button id="quizBtn">Technical Quiz</button>
-*/
-
-const aptitudeBtn = document.getElementById("aptitudeBtn");
-
-if (aptitudeBtn) {
-
-    aptitudeBtn.onclick = function () {
-
-        alert("Aptitude Test will be available soon!");
-
-    };
-
-}
-
-const codingBtn = document.getElementById("codingBtn");
-
-if (codingBtn) {
-
-    codingBtn.onclick = function () {
-
-        alert("Coding Test will be available soon!");
-
-    };
-
-}
-
-const quizBtn = document.getElementById("quizBtn");
-
-if (quizBtn) {
-
-    quizBtn.onclick = function () {
-
-        alert("Technical Quiz will be available soon!");
-
-    };
-
-}
 
 // ===============================
 // DATE & DAY
 // ===============================
 
 const today = new Date();
-
-document.getElementById("todayDate").innerText =
-    today.toLocaleDateString("en-IN");
-
-const days = [
-
-    "Sunday",
-
-    "Monday",
-
-    "Tuesday",
-
-    "Wednesday",
-
-    "Thursday",
-
-    "Friday",
-
-    "Saturday"
-
-];
-
-document.getElementById("todayDay").innerText =
-    days[today.getDay()];
-
-// ===============================
-// GOALS
-// ===============================
-
-let goals = JSON.parse(localStorage.getItem("goals")) || [];
-
-displayGoals();
-
-function addGoal() {
-
-    const input = document.getElementById("goalInput");
-
-    const text = input.value.trim();
-
-    if (text === "") {
-
-        return;
-
-    }
-
-    goals.push({
-
-        task: text,
-
-        completed: false
-
+const dateEl = document.getElementById("todayDate");
+if (dateEl) {
+    dateEl.innerText = today.toLocaleDateString("en-IN", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
     });
+}
 
-    localStorage.setItem("goals", JSON.stringify(goals));
+const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const dayEl = document.getElementById("todayDay");
+if (dayEl) {
+    dayEl.innerText = days[today.getDay()];
+}
 
-    input.value = "";
+// ===============================
+// PRACTICE TEST BUTTONS
+// ===============================
 
+const aptitudeBtn = document.getElementById("aptitudeBtn");
+if (aptitudeBtn) {
+    aptitudeBtn.onclick = () => window.location.href = "aptitude.html";
+}
+
+const codingBtn = document.getElementById("codingBtn");
+if (codingBtn) {
+    codingBtn.onclick = () => window.location.href = "coding.html";
+}
+
+const quizBtn = document.getElementById("quizBtn");
+if (quizBtn) {
+    quizBtn.onclick = () => window.location.href = "quiz.html";
+}
+
+// ===============================
+// GOALS (FIRESTORE + LOCAL CACHE)
+// ===============================
+
+async function loadUserGoals(uid) {
+    try {
+        const goalDocRef = doc(db, "users", uid, "data", "goals");
+        const snap = await getDoc(goalDocRef);
+        if (snap.exists() && snap.data().items) {
+            goals = snap.data().items;
+        } else {
+            goals = JSON.parse(localStorage.getItem(`goals_${uid}`)) || [
+                { task: "Solve 2 DSA problems on LeetCode", completed: false },
+                { task: "Revise SQL Joins & Subqueries", completed: false },
+                { task: "Review OOPS Polymorphism concepts", completed: false }
+            ];
+        }
+    } catch (e) {
+        console.warn("Using local goals fallback:", e);
+        goals = JSON.parse(localStorage.getItem(`goals_${uid}`)) || [];
+    }
     displayGoals();
+}
 
+async function saveGoals() {
+    if (currentUid) {
+        localStorage.setItem(`goals_${currentUid}`, JSON.stringify(goals));
+        try {
+            const goalDocRef = doc(db, "users", currentUid, "data", "goals");
+            await setDoc(goalDocRef, {
+                items: goals,
+                updatedAt: serverTimestamp()
+            }, { merge: true });
+        } catch (e) {
+            console.warn("Could not sync goals to Firestore:", e);
+        }
+    }
 }
 
 function displayGoals() {
-
     const list = document.getElementById("goalList");
+    if (!list) return;
 
     list.innerHTML = "";
 
+    if (goals.length === 0) {
+        list.innerHTML = `<li style="color: #94a3b8; font-size: 13px; text-align: center; padding: 10px;">No goals added yet. Add one above!</li>`;
+        return;
+    }
+
     goals.forEach((goal, index) => {
-
         const li = document.createElement("li");
-
         li.className = "goal-item";
 
         li.innerHTML = `
-
-        <span class="${goal.completed ? "completed" : ""}"
-
-        onclick="toggleGoal(${index})">
-
-        ${goal.completed ? "✅" : "⬜"}
-
-        ${goal.task}
-
-        </span>
-
-        <button class="delete-btn"
-
-        onclick="deleteGoal(${index})">
-
-        🗑
-
-        </button>
-
+            <span class="goal-text ${goal.completed ? "completed" : ""}" data-index="${index}">
+                ${goal.completed ? "✅" : "⬜"} ${goal.task}
+            </span>
+            <button class="delete-btn" data-index="${index}" title="Delete goal">
+                🗑
+            </button>
         `;
 
-        list.appendChild(li);
+        li.querySelector(".goal-text").onclick = () => toggleGoal(index);
+        li.querySelector(".delete-btn").onclick = () => deleteGoal(index);
 
+        list.appendChild(li);
+    });
+}
+
+function addGoal() {
+    const input = document.getElementById("goalInput");
+    const text = input.value.trim();
+
+    if (text === "") return;
+
+    goals.push({
+        task: text,
+        completed: false
     });
 
+    input.value = "";
+    displayGoals();
+    saveGoals();
+    showToast("Goal added!", "success");
 }
 
 function toggleGoal(index) {
-
-    goals[index].completed = !goals[index].completed;
-
-    localStorage.setItem("goals", JSON.stringify(goals));
-
-    displayGoals();
-
+    if (goals[index]) {
+        goals[index].completed = !goals[index].completed;
+        displayGoals();
+        saveGoals();
+    }
 }
 
 function deleteGoal(index) {
+    if (goals[index]) {
+        goals.splice(index, 1);
+        displayGoals();
+        saveGoals();
+        showToast("Goal deleted.", "info");
+    }
+}
 
-    goals.splice(index, 1);
+const addGoalBtn = document.getElementById("addGoalBtn");
+if (addGoalBtn) {
+    addGoalBtn.onclick = addGoal;
+}
 
-    localStorage.setItem("goals", JSON.stringify(goals));
-
-    displayGoals();
-
+const goalInput = document.getElementById("goalInput");
+if (goalInput) {
+    goalInput.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") {
+            addGoal();
+        }
+    });
 }

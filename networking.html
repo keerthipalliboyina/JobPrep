@@ -2,157 +2,128 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>JobPrep | Computer Networks</title>
 
     <link rel="stylesheet" href="networking.css">
-
-    <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body>
 
 <div class="container">
 
-<!-- ================= SIDEBAR ================= -->
+    <!-- ================= SIDEBAR ================= -->
 
-<aside class="sidebar">
+    <aside class="sidebar">
 
-<div class="logo">
+        <div class="logo">
+            <h2><i class="fa-solid fa-graduation-cap"></i> JobPrep</h2>
+        </div>
 
-<h2>JobPrep</h2>
+        <ul>
+            <li><a href="home.html"><i class="fa-solid fa-house"></i> Home</a></li>
+            <li><a href="companies.html"><i class="fa-solid fa-building"></i> Companies</a></li>
+            <li><a href="aptitude.html"><i class="fa-solid fa-calculator"></i> Aptitude</a></li>
+            <li><a href="coding.html"><i class="fa-solid fa-code"></i> Coding</a></li>
+            <li class="active"><a href="networking.html"><i class="fa-solid fa-network-wired"></i> Networking</a></li>
+            <li><a href="os.html"><i class="fa-solid fa-desktop"></i> Operating System</a></li>
+            <li><a href="sql.html"><i class="fa-solid fa-database"></i> SQL</a></li>
+            <li><a href="oops.html"><i class="fa-solid fa-mug-hot"></i> OOPS</a></li>
+        </ul>
 
-</div>
+    </aside>
 
-<ul>
+    <!-- ================= MAIN CONTENT ================= -->
 
-<li><a href="home.html"><i class="fa-solid fa-house"></i> Home</a></li>
+    <main class="main-content">
 
-<li><a href="companies.html"><i class="fa-solid fa-building"></i> Companies</a></li>
+        <!-- HEADER -->
+        <header class="header">
+            <div class="left-header">
+                <button id="sidebarToggle" class="sidebar-toggle-btn" aria-label="Toggle Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <h2>🌐 Computer Networks Preparation</h2>
+            </div>
 
-<li><a href="aptitude.html"><i class="fa-solid fa-calculator"></i> Aptitude</a></li>
+            <div class="profile-menu">
+                <button id="profileBtn" class="profile-btn">
+                    <i class="fa-solid fa-user-circle"></i>
+                    <span id="username">Student</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div id="dropdown" class="dropdown">
+                    <a href="profile.html"><i class="fa-solid fa-user"></i> Profile</a>
+                    <a href="#" class="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+                </div>
+            </div>
+        </header>
 
-<li><a href="coding.html"><i class="fa-solid fa-code"></i> Coding</a></li>
+        <p class="subtitle">
+            Master Computer Networks protocols, OSI layers, TCP/IP, IP addressing, and routing for technical interviews.
+        </p>
 
-<li class="active"><a href="networking.html"><i class="fa-solid fa-network-wired"></i> Networking</a></li>
+        <!-- CONTROLS BAR -->
+        <div class="controls-bar">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input
+                    type="text"
+                    id="searchTopic"
+                    placeholder="Search Networking Topic or Protocol..."
+                    onkeyup="searchTopic()">
+            </div>
 
-<li><a href="os.html"><i class="fa-solid fa-desktop"></i> Operating System</a></li>
+            <div class="topic-select">
+                <label for="topicSelect">Select Topic:</label>
+                <select id="topicSelect" onchange="loadTopic()">
+                    <option>Introduction to Computer Networks</option>
+                    <option>OSI Model</option>
+                    <option>TCP/IP Model</option>
+                    <option>IP Addressing</option>
+                    <option>Subnetting</option>
+                    <option>MAC Address</option>
+                    <option>Routing</option>
+                    <option>Switching</option>
+                    <option>TCP</option>
+                    <option>UDP</option>
+                    <option>HTTP & HTTPS</option>
+                    <option>DNS</option>
+                    <option>DHCP</option>
+                    <option>FTP</option>
+                    <option>Email Protocols</option>
+                    <option>Network Security</option>
+                    <option>Common Protocols</option>
+                    <option>Important Ports</option>
+                    <option>Network Commands</option>
+                    <option>Interview Questions</option>
+                </select>
+            </div>
+        </div>
 
-<li><a href="sql.html"><i class="fa-solid fa-database"></i> SQL</a></li>
+        <!-- TOPIC CONTENT -->
+        <div id="topicContainer"></div>
 
-<li><a href="oops.html"><i class="fa-solid fa-mug-hot"></i> OOPS</a></li>
-
-</ul>
-
-</aside>
-
-<!-- ================= MAIN CONTENT ================= -->
-
-<main class="main-content">
-
-<div class="header">
-
-<h1>🌐 Computer Networks Preparation</h1>
-
-<p>
-
-Master Computer Networks for Product Companies and Service Companies.
-
-</p>
-
-</div>
-
-<!-- SEARCH -->
-
-<div class="search-box">
-
-<input
-type="text"
-id="searchTopic"
-placeholder="Search Networking Topic..."
-onkeyup="searchTopic()">
-
-</div>
-
-<!-- TOPICS -->
-
-<div class="topic-select">
-
-<label>
-
-Select Topic
-
-</label>
-
-<select
-id="topicSelect"
-onchange="loadTopic()">
-
-<option>Introduction to Computer Networks</option>
-
-<option>OSI Model</option>
-
-<option>TCP/IP Model</option>
-
-<option>IP Addressing</option>
-
-<option>Subnetting</option>
-
-<option>MAC Address</option>
-
-<option>Routing</option>
-
-<option>Switching</option>
-
-<option>TCP</option>
-
-<option>UDP</option>
-
-<option>HTTP & HTTPS</option>
-
-<option>DNS</option>
-
-<option>DHCP</option>
-
-<option>FTP</option>
-
-<option>Email Protocols</option>
-
-<option>Network Security</option>
-
-<option>Common Protocols</option>
-
-<option>Important Ports</option>
-
-<option>Network Commands</option>
-
-<option>Interview Questions</option>
-
-</select>
+    </main>
 
 </div>
 
-
-
-<!-- TOPICS -->
-
-<div id="topicContainer">
-
-</div>
-
-</main>
-
+<!-- Interactive Notes Modal -->
+<div id="notesModal" class="modal-backdrop">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="notesModalTitle">Networking Topic Notes</h3>
+            <button type="button" class="close-modal-btn" id="closeNotesModal">&times;</button>
+        </div>
+        <div class="modal-body" id="notesModalBody"></div>
+    </div>
 </div>
 
 <script src="networkingData.js"></script>
-
-<script src="networking.js"></script>
+<script type="module" src="networking.js"></script>
 
 </body>
 

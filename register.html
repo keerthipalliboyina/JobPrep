@@ -1,118 +1,91 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>JobPrep | Register</title>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | JobPrep</title>
     <link rel="stylesheet" href="register.css">
-
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
-
 <body>
 
 <div class="container">
 
-    <h2>Create Account</h2>
+    <div class="brand-header" style="text-align: center; margin-bottom: 20px;">
+        <a href="index.html" style="display: inline-flex; align-items: center; gap: 8px; font-size: 24px; font-weight: 700; color: #2563eb; text-decoration: none; margin-bottom: 8px;">
+            <i class="fa-solid fa-graduation-cap"></i> JobPrep
+        </a>
+        <h2>Create Account</h2>
+        <p class="subtitle">Join JobPrep and start your placement preparation journey</p>
+    </div>
 
-    <p class="subtitle">
-        Join JobPrep and start your
-        placement preparation.
-    </p>
+    <div id="alertBox" class="alert-box" style="display: none; padding: 12px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 18px;"></div>
 
     <form id="registerForm">
 
         <div class="form-group">
-
-            <label for="registerName">
-                Full Name
-            </label>
-
+            <label for="registerName">Full Name</label>
             <input
                 type="text"
                 id="registerName"
                 placeholder="Enter your full name"
-                required>
-
+                required
+                autocomplete="name">
         </div>
 
-
         <div class="form-group">
-
-            <label for="registerEmail">
-                Email
-            </label>
-
+            <label for="registerEmail">Email Address</label>
             <input
                 type="email"
                 id="registerEmail"
-                placeholder="Enter your email"
-                required>
-
+                placeholder="e.g. keerthi@example.com"
+                required
+                autocomplete="email">
         </div>
 
-
         <div class="form-group">
-
-            <label for="registerPassword">
-                Password
-            </label>
-
+            <label for="registerPassword">Password</label>
             <input
                 type="password"
                 id="registerPassword"
-                placeholder="Enter your password"
-                required>
-
+                placeholder="Create a strong password (min 6 chars)"
+                required
+                autocomplete="new-password">
             <p class="password-message">
                 Password must contain at least 6 characters.
             </p>
-
         </div>
 
-
         <div class="form-group">
-
-            <label for="confirmPassword">
-                Confirm Password
-            </label>
-
+            <label for="confirmPassword">Confirm Password</label>
             <input
                 type="password"
                 id="confirmPassword"
-                placeholder="Confirm your password"
-                required>
-
+                placeholder="Re-enter your password"
+                required
+                autocomplete="new-password">
         </div>
 
-
-        <button type="submit">
-            Create Account
+        <button type="submit" id="registerSubmitBtn">
+            <span id="btnText">Create Account</span>
+            <i class="fa-solid fa-user-plus"></i>
         </button>
 
-
         <p class="login-text">
-
             Already have an account?
+            <a href="login.html">Sign In</a>
+        </p>
 
-            <a href="login.html">
-                Login
-            </a>
-
+        <p style="text-align: center; margin-top: 14px;">
+            <a href="index.html" style="font-size: 13px; color: #94a3b8; text-decoration: none;">← Back to Home Page</a>
         </p>
 
     </form>
 
 </div>
 
-
 <script type="module" src="register.js"></script>
 
 </body>
-
 </html>

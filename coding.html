@@ -2,18 +2,13 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>JobPrep | Coding</title>
+    <title>JobPrep | Coding & DSA</title>
 
     <link rel="stylesheet" href="coding.css">
-
-    <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body>
@@ -25,69 +20,18 @@
     <aside class="sidebar">
 
         <div class="logo">
-
-            <h2>JobPrep</h2>
-
+            <h2><i class="fa-solid fa-graduation-cap"></i> JobPrep</h2>
         </div>
 
         <ul>
-
-            <li>
-                <a href="home.html">
-                    <i class="fa-solid fa-house"></i>
-                    Home
-                </a>
-            </li>
-
-            <li>
-                <a href="companies.html">
-                    <i class="fa-solid fa-building"></i>
-                    Companies
-                </a>
-            </li>
-
-            <li>
-                <a href="aptitude.html">
-                    <i class="fa-solid fa-calculator"></i>
-                    Apt Logic
-                </a>
-            </li>
-
-            <li class="active">
-                <a href="coding.html">
-                    <i class="fa-solid fa-code"></i>
-                    Coding
-                </a>
-            </li>
-
-            <li>
-                <a href="networking.html">
-                    <i class="fa-solid fa-network-wired"></i>
-                    Networking
-                </a>
-            </li>
-
-            <li>
-                <a href="os.html">
-                    <i class="fa-solid fa-desktop"></i>
-                    Operating System
-                </a>
-            </li>
-
-            <li>
-                <a href="sql.html">
-                    <i class="fa-solid fa-database"></i>
-                    SQL
-                </a>
-            </li>
-
-            <li>
-                <a href="oops.html">
-                    <i class="fa-solid fa-mug-hot"></i>
-                    OOPS
-                </a>
-            </li>
-
+            <li><a href="home.html"><i class="fa-solid fa-house"></i> Home</a></li>
+            <li><a href="companies.html"><i class="fa-solid fa-building"></i> Companies</a></li>
+            <li><a href="aptitude.html"><i class="fa-solid fa-calculator"></i> Aptitude</a></li>
+            <li class="active"><a href="coding.html"><i class="fa-solid fa-code"></i> Coding</a></li>
+            <li><a href="networking.html"><i class="fa-solid fa-network-wired"></i> Networking</a></li>
+            <li><a href="os.html"><i class="fa-solid fa-desktop"></i> Operating System</a></li>
+            <li><a href="sql.html"><i class="fa-solid fa-database"></i> SQL</a></li>
+            <li><a href="oops.html"><i class="fa-solid fa-mug-hot"></i> OOPS</a></li>
         </ul>
 
     </aside>
@@ -96,113 +40,154 @@
 
     <main class="main-content">
 
-        <div class="header">
+        <!-- HEADER -->
+        <header class="header">
+            <div class="left-header">
+                <button id="sidebarToggle" class="sidebar-toggle-btn" aria-label="Toggle Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <h2>💻 Coding & DSA Interview Problems</h2>
+            </div>
 
-            <h1>💻 Coding Preparation</h1>
+            <div class="profile-menu">
+                <button id="profileBtn" class="profile-btn">
+                    <i class="fa-solid fa-user-circle"></i>
+                    <span id="username">Student</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div id="dropdown" class="dropdown">
+                    <a href="profile.html"><i class="fa-solid fa-user"></i> Profile</a>
+                    <a href="#" class="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+                </div>
+            </div>
+        </header>
 
-            <p>
-                Practice the most frequently asked coding interview problems.
-            </p>
+        <p class="subtitle">
+            Curated 180+ most frequently asked DSA interview problems categorized by topic, difficulty, and top product companies.
+        </p>
 
-        </div>
-
-        <!-- Search -->
-
-        <div class="search-box">
-
-            <input
-                type="text"
-                id="searchProblem"
-                placeholder="Search Problem..."
-                onkeyup="searchProblem()">
-
-        </div>
-
-        <!-- Topic -->
-
-        <div class="topic-select">
-
-            <label>
-
-                Select Topic
-
-            </label>
-
-            <select id="topicSelect" onchange="loadTopic()">
-
-                <option>Arrays & Hashing</option>
-
-                <option>Two Pointers</option>
-
-                <option>Sliding Window</option>
-
-                <option>Stack</option>
-
-                <option>Queue</option>
-
-                <option>Linked List</option>
-
-                <option>Binary Search</option>
-
-                <option>Trees</option>
-
-                <option>Heap</option>
-
-                <option>Graphs</option>
-
-                <option>Backtracking</option>
-
-                <option>Greedy</option>
-
-                <option>Dynamic Programming</option>
-
-                <option>Bit Manipulation</option>
-
-                <option>Math</option>
-
-                <option>Strings</option>
-
-            </select>
-
-        </div>
-
-        <!-- Progress -->
-
+        <!-- PROGRESS CARD -->
         <div class="progress-card">
+            <div class="progress-header">
+                <h3><i class="fa-solid fa-chart-pie"></i> <span id="topicProgressTitle">Topic</span> Progress</h3>
+                <span id="progressText" class="progress-stats">0 / 0 Solved (0%)</span>
+            </div>
+            <div class="progress-bar-bg">
+                <div id="progressBar" class="progress-bar-fill"></div>
+            </div>
+        </div>
 
-            <h3>
+        <!-- CONTROLS & FILTERS -->
+        <div class="filter-panel">
 
-                Progress
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input
+                    type="text"
+                    id="searchProblem"
+                    placeholder="Search by problem title or company name..."
+                    onkeyup="applyFilters()">
+            </div>
 
-            </h3>
+            <div class="filter-controls">
 
-            <div class="progress">
+                <div class="filter-group">
+                    <label for="topicSelect">Topic:</label>
+                    <select id="topicSelect" onchange="loadTopic()">
+                        <option>Arrays & Hashing</option>
+                        <option>Two Pointers</option>
+                        <option>Sliding Window</option>
+                        <option>Stack</option>
+                        <option>Queue</option>
+                        <option>Linked List</option>
+                        <option>Binary Search</option>
+                        <option>Trees</option>
+                        <option>Heap</option>
+                        <option>Graphs</option>
+                        <option>Backtracking</option>
+                        <option>Greedy</option>
+                        <option>Dynamic Programming</option>
+                        <option>Bit Manipulation</option>
+                        <option>Math</option>
+                        <option>Strings</option>
+                    </select>
+                </div>
 
-                <div id="progressBar"></div>
+                <div class="filter-group">
+                    <label for="difficultyFilter">Difficulty:</label>
+                    <select id="difficultyFilter" onchange="applyFilters()">
+                        <option value="All">All Difficulties</option>
+                        <option value="Easy">Easy</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Hard">Hard</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="statusFilter">Status:</label>
+                    <select id="statusFilter" onchange="applyFilters()">
+                        <option value="All">All Problems</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Incomplete">Incomplete</option>
+                        <option value="Favorites">⭐ Favorites Only</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="companyFilter">Company:</label>
+                    <select id="companyFilter" onchange="applyFilters()">
+                        <option value="All">All Companies</option>
+                        <option value="Amazon">Amazon</option>
+                        <option value="Google">Google</option>
+                        <option value="Microsoft">Microsoft</option>
+                        <option value="Meta">Meta</option>
+                        <option value="Apple">Apple</option>
+                        <option value="Adobe">Adobe</option>
+                        <option value="Netflix">Netflix</option>
+                    </select>
+                </div>
 
             </div>
 
-            <p id="progressText">
-
-                0 / 0 Completed
-
-            </p>
-
         </div>
 
-        <!-- Problems -->
-
-        <div id="problemContainer">
-
-        </div>
+        <!-- PROBLEM LIST CONTAINER -->
+        <div id="problemContainer" class="problem-list"></div>
 
     </main>
 
 </div>
 
-<script src="codingData.js"></script>
+<!-- Interactive Problem Details Modal -->
+<div id="problemModal" class="modal-backdrop">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="modalProblemTitle">Problem Details</h3>
+            <button type="button" class="close-modal-btn" id="closeProblemModal">&times;</button>
+        </div>
+        <div class="modal-body" id="modalProblemBody"></div>
+    </div>
+</div>
 
-<script src="coding.js"></script>
+<!-- Interactive Notes Modal -->
+<div id="notesModal" class="modal-backdrop">
+    <div class="modal-content modal-small">
+        <div class="modal-header">
+            <h3 id="notesModalTitle">Problem Notes</h3>
+            <button type="button" class="close-modal-btn" id="closeNotesModal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p id="notesProblemName" style="font-weight: 600; color: #2563eb; margin-bottom: 12px;"></p>
+            <textarea id="notesTextarea" rows="8" placeholder="Write your approach, time/space complexity notes, key edge cases here..."></textarea>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-save" id="saveNotesBtn">Save Notes</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="codingData.js"></script>
+<script type="module" src="coding.js"></script>
 
 </body>
 

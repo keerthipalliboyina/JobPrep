@@ -1,52 +1,77 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-
-<title>Login</title>
-
-<link rel="stylesheet" href="login.css">
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | JobPrep</title>
+    <link rel="stylesheet" href="login.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
-
 <body>
 
 <div class="container">
 
-<h2>Login</h2>
+    <div class="brand-header">
+        <a href="index.html" class="brand-logo">
+            <i class="fa-solid fa-graduation-cap"></i> JobPrep
+        </a>
+        <h2>Welcome Back</h2>
+        <p class="subtitle">Sign in to continue your placement preparation</p>
+    </div>
 
-<form id="loginForm">
+    <div id="alertBox" class="alert-box"></div>
 
-<input type="email" id="loginEmail"
-placeholder="Email" required>
+    <form id="loginForm">
 
-<input type="password"
-id="loginPassword"
-placeholder="Password" required>
+        <div class="form-group">
+            <label for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail" placeholder="e.g. keerthi@example.com" required autocomplete="email">
+        </div>
 
-<button type="submit">
+        <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" placeholder="Enter your password" required autocomplete="current-password">
+        </div>
 
-Login
+        <div class="form-extras">
+            <a href="#" id="forgotPasswordLink" class="forgot-link">Forgot password?</a>
+        </div>
 
-</button>
+        <button type="submit" id="loginSubmitBtn">
+            <span id="btnText">Sign In</span>
+            <i class="fa-solid fa-arrow-right"></i>
+        </button>
 
-<p>
+        <p class="login-text">
+            Don't have an account?
+            <a href="register.html">Create one now</a>
+        </p>
 
-Don't have an account?
+        <p class="back-home">
+            <a href="index.html">← Back to Home Page</a>
+        </p>
 
-<a href="register.html">
-
-Register
-
-</a>
-
-</p>
-
-</form>
+    </form>
 
 </div>
+
+<!-- Forgot Password Modal -->
+<div id="forgotModal" class="modal-backdrop">
+    <div class="modal-content">
+        <h3>Reset Password</h3>
+        <p>Enter your registered email address to receive a password reset link.</p>
+        <div class="form-group">
+            <input type="email" id="resetEmail" placeholder="Enter your email" required>
+        </div>
+        <div class="modal-actions">
+            <button type="button" class="cancel-btn" id="closeForgotModal">Cancel</button>
+            <button type="button" class="submit-btn" id="sendResetBtn">Send Reset Link</button>
+        </div>
+    </div>
+</div>
+
 <script type="module" src="login.js"></script>
 
 </body>
-
 </html>

@@ -1,218 +1,142 @@
-// ================================
-// Get Elements
-// ================================
+import { initAuthGuard } from "./auth-guard.js";
+
+// Initialize Auth Guard
+initAuthGuard({
+    requireAuth: true,
+    redirectIfAuth: false
+});
 
 const companySelect = document.getElementById("companySelect");
 const roleSelect = document.getElementById("roleSelect");
 const searchBtn = document.getElementById("searchBtn");
 const resultSection = document.getElementById("resultSection");
 
-// ================================
-// Load Companies
-// ================================
+function loadCompanies() {
+    if (!companySelect || typeof companies === "undefined") return;
 
-function loadCompanies(){
-
-    companies.forEach(company=>{
-
-        let option=document.createElement("option");
-
-        option.value=company.name;
-
-        option.textContent=company.name;
-
+    companies.forEach((company) => {
+        const option = document.createElement("option");
+        option.value = company.name;
+        option.textContent = company.name;
         companySelect.appendChild(option);
-
     });
-
 }
 
 loadCompanies();
 
-// ================================
-// Load Roles
-// ================================
+companySelect.addEventListener("change", function () {
+    roleSelect.innerHTML = "<option value=''>Select Role</option>";
+    const selectedCompany = this.value;
+    const company = typeof companies !== "undefined" ? companies.find((c) => c.name === selectedCompany) : null;
 
-companySelect.addEventListener("change",function(){
-
-    roleSelect.innerHTML="<option value=''>Select Role</option>";
-
-    const selectedCompany=this.value;
-
-    const company=companies.find(c=>c.name===selectedCompany);
-
-    if(company){
-
-        company.roles.forEach(role=>{
-
-            let option=document.createElement("option");
-
-            option.value=role;
-
-            option.textContent=role;
-
+    if (company) {
+        company.roles.forEach((role) => {
+            const option = document.createElement("option");
+            option.value = role;
+            option.textContent = role;
             roleSelect.appendChild(option);
-
         });
-
     }
-
 });
 
-// ================================
-// Search Preparation
-// ================================
+searchBtn.addEventListener("click", function () {
+    const company = companySelect.value;
+    const role = roleSelect.value;
 
-searchBtn.addEventListener("click",function(){
-
-    const company=companySelect.value;
-
-    const role=roleSelect.value;
-
-    if(company==="" || role===""){
-
-        alert("Please select Company and Role");
-
+    if (company === "" || role === "") {
+        alert("Please select both a Company and a Role to view the roadmap.");
         return;
-
     }
 
-    showPreparation(company,role);
-
+    showPreparation(company, role);
 });
 
-// ================================
-// Display Data
-// ================================
+function showPreparation(company, role) {
+    const data = typeof rolePreparation !== "undefined" ? rolePreparation[role] : null;
 
-function showPreparation(company,role){
-
-    const data=rolePreparation[role];
-
-    if(!data){
-
-        resultSection.innerHTML=`
-
-        <div class="company-details">
-
-        <h2>${company}</h2>
-
-        <h3>${role}</h3>
-
-        <p>Preparation will be added soon.</p>
-
-        </div>
-
+    if (!data) {
+        resultSection.innerHTML = `
+            <div class="company-details">
+                <h2>${company}</h2>
+                <h3>${role}</h3>
+                <p>Preparation roadmap for this role will be updated soon.</p>
+            </div>
         `;
-
         return;
-
     }
 
-    let html=`
+    let roundsHTML = "";
+    data.rounds.forEach((round) => {
+        roundsHTML += `
+            <div class="round-card">
+                <h4><i class="fa-solid fa-flag-checkered"></i> ${round.round}: ${round.title}</h4>
+                <ul>
+                    ${round.topics ? round.topics.map((topic) => `<li><i class="fa-solid fa-angle-right"></i> ${topic}</li>`).join("") : ""}
+                </ul>
+            </div>
+        `;
+    });
 
-<div class="company-details">
+    resultSection.innerHTML = `
+        <div class="company-details">
+            <div class="company-header-info">
+                <h1><i class="fa-solid fa-building"></i> ${company}</h1>
+                <h2><i class="fa-solid fa-user-tie"></i> ${role} Roadmap</h2>
+            </div>
 
-<h1>${company}</h1>
+            <div class="section-block">
+                <h3>📌 Hiring Process Overview</h3>
+                <ul class="step-list">
+                    ${data.hiringProcess.map((item) => `<li>${item}</li>`).join("")}
+                </ul>
+            </div>
 
-<h2>${role}</h2>
+            <div class="section-block">
+                <h3>🎓 Eligibility Criteria</h3>
+                <ul class="bullet-list">
+                    ${data.eligibility.map((item) => `<li><i class="fa-solid fa-check"></i> ${item}</li>`).join("")}
+                </ul>
+            </div>
 
-<hr>
+            <div class="section-block">
+                <h3>💻 Required Technical & Soft Skills</h3>
+                <div class="skills-pill-container">
+                    ${data.skills.map((skill) => `<span class="skill-pill">${skill}</span>`).join("")}
+                </div>
+            </div>
 
-<h3>📌 Hiring Process</h3>
+            <div class="section-block">
+                <h3>🎯 Detailed Interview Rounds</h3>
+                <div class="rounds-grid">
+                    ${roundsHTML}
+                </div>
+            </div>
 
-<ul>
+            <div class="section-block">
+                <h3>🚀 Recommended Projects for Resume</h3>
+                <ul class="bullet-list">
+                    ${data.projects.map((proj) => `<li><i class="fa-solid fa-laptop-code"></i> ${proj}</li>`).join("")}
+                </ul>
+            </div>
 
-${data.hiringProcess.map(item=>`<li>${item}</li>`).join("")}
+            <div class="section-block">
+                <h3>📚 Curated Preparation Resources</h3>
+                <ul class="bullet-list">
+                    ${data.resources.map((res) => `<li><i class="fa-solid fa-book-bookmark"></i> ${res}</li>`).join("")}
+                </ul>
+            </div>
 
-</ul>
+            <div class="action-footer">
+                <button class="start-btn" onclick="startPrepNow()">
+                    <i class="fa-solid fa-rocket"></i> Start Practice (Coding & Aptitude)
+                </button>
+            </div>
+        </div>
+    `;
 
-<h3>🎓 Eligibility</h3>
-
-<ul>
-
-${data.eligibility.map(item=>`<li>${item}</li>`).join("")}
-
-</ul>
-
-<h3>💻 Required Skills</h3>
-
-<ul>
-
-${data.skills.map(item=>`<li>${item}</li>`).join("")}
-
-</ul>
-
-<h3>🎯 Interview Rounds</h3>
-
-`;
-
-data.rounds.forEach(round=>{
-
-html+=`
-
-<div class="round">
-
-<h4>${round.round}</h4>
-
-<h5>${round.title}</h5>
-
-<ul>
-
-${round.topics ?
-
-round.topics.map(topic=>`<li>${topic}</li>`).join("")
-
-:""}
-
-</ul>
-
-</div>
-
-`;
-
-});
-
-html+=`
-
-<h3>🚀 Projects</h3>
-
-<ul>
-
-${data.projects.map(project=>`<li>${project}</li>`).join("")}
-
-</ul>
-
-<h3>📚 Resources</h3>
-
-<ul>
-
-${data.resources.map(resource=>`<li>${resource}</li>`).join("")}
-
-</ul>
-
-<h3>📝 Mock Tests</h3>
-
-<ul>
-
-${data.mockTests.map(test=>`<li>${test}</li>`).join("")}
-
-</ul>
-
-<div style="margin-top:30px;">
-
-<button class="start-btn">
-
-Start Preparation
-
-</button>
-
-</div>
-
-</div>
-
-`;
-
-resultSection.innerHTML=html;
-
+    resultSection.scrollIntoView({ behavior: "smooth" });
 }
+
+window.startPrepNow = function () {
+    window.location.href = "coding.html";
+};

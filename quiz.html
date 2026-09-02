@@ -2,53 +2,127 @@
 <html lang="en">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobPrep | Technical & Aptitude Quizzes</title>
 
-<meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>JobPrep Quiz</title>
-
-<link rel="stylesheet" href="quiz.css">
-
+    <link rel="stylesheet" href="quiz.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body>
 
-<div class="quiz-container">
+<div class="container">
 
-    <div class="quiz-card">
+    <!-- ================= SIDEBAR ================= -->
 
-        <h1 id="quizTitle">Quiz</h1>
+    <aside class="sidebar">
 
-        <div class="progress">
+        <div class="logo">
+            <h2><i class="fa-solid fa-graduation-cap"></i> JobPrep</h2>
+        </div>
 
-            Question
+        <ul>
+            <li><a href="home.html"><i class="fa-solid fa-house"></i> Home</a></li>
+            <li><a href="companies.html"><i class="fa-solid fa-building"></i> Companies</a></li>
+            <li><a href="aptitude.html"><i class="fa-solid fa-calculator"></i> Aptitude</a></li>
+            <li><a href="coding.html"><i class="fa-solid fa-code"></i> Coding</a></li>
+            <li><a href="networking.html"><i class="fa-solid fa-network-wired"></i> Networking</a></li>
+            <li><a href="os.html"><i class="fa-solid fa-desktop"></i> Operating System</a></li>
+            <li><a href="sql.html"><i class="fa-solid fa-database"></i> SQL</a></li>
+            <li><a href="oops.html"><i class="fa-solid fa-mug-hot"></i> OOPS</a></li>
+        </ul>
 
-            <span id="currentQuestion">1</span>
+    </aside>
 
-            /
+    <!-- ================= MAIN CONTENT ================= -->
 
-            <span id="totalQuestions">5</span>
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="header">
+            <div class="left-header">
+                <button id="sidebarToggle" class="sidebar-toggle-btn" aria-label="Toggle Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <h2>🧪 Technical & Placement Quizzes</h2>
+            </div>
+
+            <div class="profile-menu">
+                <button id="profileBtn" class="profile-btn">
+                    <i class="fa-solid fa-user-circle"></i>
+                    <span id="username">Student</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div id="dropdown" class="dropdown">
+                    <a href="profile.html"><i class="fa-solid fa-user"></i> Profile</a>
+                    <a href="#" class="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- TOPIC SELECTOR BAR -->
+        <div class="quiz-controls-bar">
+            <div class="selector-group">
+                <label for="quizTopicSelect"><i class="fa-solid fa-layer-group"></i> Select Quiz Category:</label>
+                <select id="quizTopicSelect">
+                    <option value="Quantitative Aptitude">Quantitative Aptitude</option>
+                    <option value="Logical Reasoning">Logical Reasoning</option>
+                    <option value="Verbal Ability">Verbal Ability</option>
+                    <option value="Coding & DSA">Coding & DSA</option>
+                    <option value="SQL & DBMS">SQL & DBMS</option>
+                    <option value="OOPS (Java)">OOPS (Java)</option>
+                    <option value="Computer Networks">Computer Networks</option>
+                    <option value="Operating Systems">Operating Systems</option>
+                </select>
+            </div>
+            <button id="startQuizBtn" class="btn-start-quiz"><i class="fa-solid fa-play"></i> Start Quiz</button>
+        </div>
+
+        <!-- QUIZ CARD -->
+        <div class="quiz-container">
+
+            <div class="quiz-card" id="quizCard">
+
+                <div class="quiz-card-header">
+                    <h3 id="quizTitle">Quiz</h3>
+                    <div class="quiz-badge-row">
+                        <span class="timer-badge" id="timerBadge"><i class="fa-regular fa-clock"></i> <span id="timeRemaining">00:30</span></span>
+                        <span class="progress-badge">Question <span id="currentQuestion">1</span> / <span id="totalQuestions">5</span></span>
+                    </div>
+                </div>
+
+                <div class="quiz-progress-bar-bg">
+                    <div id="quizProgressBar" class="quiz-progress-bar-fill"></div>
+                </div>
+
+                <div class="question-container">
+                    <h2 id="question">Loading question...</h2>
+                    <div id="options" class="options-grid"></div>
+                </div>
+
+                <!-- Explanation Box -->
+                <div id="explanationBox" class="explanation-box" style="display: none;">
+                    <h4><i class="fa-solid fa-circle-info"></i> Explanation</h4>
+                    <p id="explanationText"></p>
+                </div>
+
+                <div class="quiz-card-footer">
+                    <button id="submitAnswerBtn" class="quiz-btn submit-btn"><i class="fa-solid fa-check"></i> Check Answer</button>
+                    <button id="nextBtn" class="quiz-btn next-btn" style="display: none;">Next Question <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+
+            </div>
 
         </div>
 
-        <h2 id="question"></h2>
-
-        <div id="options"></div>
-
-        <button id="nextBtn">
-
-            Next →
-
-        </button>
-
-    </div>
+    </main>
 
 </div>
 
 <script src="quizData.js"></script>
-<script src="quiz.js"></script>
+<script type="module" src="quiz.js"></script>
 
 </body>
 

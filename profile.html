@@ -3,118 +3,234 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Profile</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobPrep | User Profile & Analytics</title>
 
     <link rel="stylesheet" href="profile.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body>
 
-<div class="profile-container">
+<div class="container">
 
-    <div class="profile-card">
+    <!-- ================= SIDEBAR ================= -->
 
-        <img id="profileImage"
-        src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
-        alt="Profile">
+    <aside class="sidebar">
 
-        <input type="file" id="imageUpload">
+        <div class="logo">
+            <h2><i class="fa-solid fa-graduation-cap"></i> JobPrep</h2>
+        </div>
 
-        <h2 id="userName">Guest User</h2>
+        <ul>
+            <li><a href="home.html"><i class="fa-solid fa-house"></i> Home</a></li>
+            <li><a href="companies.html"><i class="fa-solid fa-building"></i> Companies</a></li>
+            <li><a href="aptitude.html"><i class="fa-solid fa-calculator"></i> Aptitude</a></li>
+            <li><a href="coding.html"><i class="fa-solid fa-code"></i> Coding</a></li>
+            <li><a href="networking.html"><i class="fa-solid fa-network-wired"></i> Networking</a></li>
+            <li><a href="os.html"><i class="fa-solid fa-desktop"></i> Operating System</a></li>
+            <li><a href="sql.html"><i class="fa-solid fa-database"></i> SQL</a></li>
+            <li><a href="oops.html"><i class="fa-solid fa-mug-hot"></i> OOPS</a></li>
+        </ul>
 
-        <p id="userEmail">guest@gmail.com</p>
+    </aside>
 
-    </div>
+    <!-- ================= MAIN CONTENT ================= -->
 
-    <div class="details-card">
+    <main class="main-content">
 
-        <h2>My Profile</h2>
+        <!-- HEADER -->
+        <header class="header">
+            <div class="left-header">
+                <button id="sidebarToggle" class="sidebar-toggle-btn" aria-label="Toggle Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <h2>👤 Student Profile & Preparation Dashboard</h2>
+            </div>
 
-        <div class="input-group">
+            <div class="profile-menu">
+                <button id="profileBtn" class="profile-btn">
+                    <i class="fa-solid fa-user-circle"></i>
+                    <span id="username">Student</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div id="dropdown" class="dropdown">
+                    <a href="profile.html"><i class="fa-solid fa-user"></i> Profile</a>
+                    <a href="#" class="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+                </div>
+            </div>
+        </header>
 
-            <label>Name</label>
+        <!-- ANALYTICS STATS OVERVIEW CARDS -->
+        <section class="stats-overview-grid">
 
-            <input type="text" id="name">
+            <div class="stat-card">
+                <div class="stat-icon icon-blue"><i class="fa-solid fa-code"></i></div>
+                <div class="stat-details">
+                    <span class="stat-title">Coding Problems Solved</span>
+                    <h3 id="statCodingSolved">0</h3>
+                    <p class="stat-sub">Across 16 DSA Topics</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon icon-green"><i class="fa-solid fa-clipboard-check"></i></div>
+                <div class="stat-details">
+                    <span class="stat-title">Quizzes Attempted</span>
+                    <h3 id="statQuizzesAttempted">0</h3>
+                    <p class="stat-sub" id="statAvgScore">Avg Score: 0%</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon icon-gold"><i class="fa-solid fa-star"></i></div>
+                <div class="stat-details">
+                    <span class="stat-title">Bookmarked Favorites</span>
+                    <h3 id="statFavoritesCount">0</h3>
+                    <p class="stat-sub">Saved problems & topics</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon icon-purple"><i class="fa-solid fa-note-sticky"></i></div>
+                <div class="stat-details">
+                    <span class="stat-title">Revision Notes</span>
+                    <h3 id="statNotesCount">0</h3>
+                    <p class="stat-sub">Personal study notes</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- PROFILE AND PREPARATION TABS / GRID -->
+        <div class="profile-layout-grid">
+
+            <!-- LEFT: Profile Card & Academic Details Form -->
+            <div class="profile-left-col">
+
+                <div class="card user-badge-card">
+                    <div class="avatar-wrapper">
+                        <img id="profileImage" src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Profile Picture">
+                    </div>
+                    <h2 id="userNameDisplay">Student Name</h2>
+                    <p id="userEmailDisplay">student@example.com</p>
+                    <div class="user-meta-pill" id="targetGoalPill">
+                        <i class="fa-solid fa-bullseye"></i> Aspiring Software Engineer
+                    </div>
+                </div>
+
+                <div class="card form-card">
+                    <h3><i class="fa-solid fa-user-pen"></i> Academic & Target Information</h3>
+
+                    <form id="profileForm">
+
+                        <div class="form-grid">
+
+                            <div class="input-group">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" placeholder="Your Full Name">
+                            </div>
+
+                            <div class="input-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" disabled title="Email is tied to Firebase Auth">
+                            </div>
+
+                            <div class="input-group">
+                                <label for="college">College / University</label>
+                                <input type="text" id="college" placeholder="e.g. IIT, NIT, JNTU">
+                            </div>
+
+                            <div class="input-group">
+                                <label for="branch">Branch / Specialization</label>
+                                <input type="text" id="branch" placeholder="e.g. Computer Science (CSE)">
+                            </div>
+
+                            <div class="input-group">
+                                <label for="year">Graduation Year</label>
+                                <input type="text" id="year" placeholder="e.g. 2026">
+                            </div>
+
+                            <div class="input-group">
+                                <label for="cgpa">CGPA / Percentage</label>
+                                <input type="text" id="cgpa" placeholder="e.g. 8.5 / 85%">
+                            </div>
+
+                            <div class="input-group">
+                                <label for="company">Dream Target Company</label>
+                                <input type="text" id="company" placeholder="e.g. Amazon, Google, TCS">
+                            </div>
+
+                            <div class="input-group">
+                                <label for="role">Target Job Role</label>
+                                <input type="text" id="role" placeholder="e.g. Software Development Engineer">
+                            </div>
+
+                            <div class="input-group full-width">
+                                <label for="skills">Technical Skills</label>
+                                <input type="text" id="skills" placeholder="e.g. Java, Python, DSA, SQL, Spring Boot, React">
+                            </div>
+
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" id="saveProfileBtn" class="btn btn-save">
+                                <i class="fa-solid fa-floppy-disk"></i> Save Profile Details
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            <!-- RIGHT: Favorites & Notes Notebook -->
+            <div class="profile-right-col">
+
+                <!-- Saved Favorites Card -->
+                <div class="card notebook-card">
+                    <div class="notebook-header">
+                        <h3><i class="fa-solid fa-star" style="color: #f59e0b;"></i> Bookmarked Favorites</h3>
+                        <span id="favListCount" class="badge-count">0 Items</span>
+                    </div>
+                    <div id="favoritesList" class="notebook-list">
+                        <p class="empty-hint">No favorite problems bookmarked yet. Star problems in the Coding section!</p>
+                    </div>
+                </div>
+
+                <!-- Personal Revision Notes Card -->
+                <div class="card notebook-card">
+                    <div class="notebook-header">
+                        <h3><i class="fa-solid fa-book-bookmark" style="color: #8b5cf6;"></i> My Revision Notebook</h3>
+                        <span id="notesListCount" class="badge-count">0 Notes</span>
+                    </div>
+                    <div id="notesList" class="notebook-list">
+                        <p class="empty-hint">No notes saved yet. Add notes to coding problems or topics!</p>
+                    </div>
+                </div>
+
+                <!-- Recent Quiz Attempts Card -->
+                <div class="card notebook-card">
+                    <div class="notebook-header">
+                        <h3><i class="fa-solid fa-clock-rotate-left" style="color: #10b981;"></i> Recent Quiz History</h3>
+                    </div>
+                    <div id="quizHistoryList" class="notebook-list">
+                        <p class="empty-hint">No quizzes attempted yet. Take a quiz to test your preparation!</p>
+                    </div>
+                </div>
+
+            </div>
 
         </div>
 
-        <div class="input-group">
-
-            <label>Email</label>
-
-            <input type="email" id="email">
-
-        </div>
-
-        <div class="input-group">
-
-            <label>College</label>
-
-            <input type="text" id="college">
-
-        </div>
-
-        <div class="input-group">
-
-            <label>Branch</label>
-
-            <input type="text" id="branch">
-
-        </div>
-
-        <div class="input-group">
-
-            <label>Graduation Year</label>
-
-            <input type="text" id="year">
-
-        </div>
-
-        <div class="input-group">
-
-            <label>CGPA</label>
-
-            <input type="text" id="cgpa">
-
-        </div>
-
-        <div class="input-group">
-
-            <label>Skills</label>
-
-            <input type="text" id="skills">
-
-        </div>
-
-        <div class="input-group">
-
-            <label>Dream Company</label>
-
-            <input type="text" id="company">
-
-        </div>
-
-        <div class="input-group">
-
-            <label>Target Role</label>
-
-            <input type="text" id="role">
-
-        </div>
-
-        <button onclick="saveProfile()">
-
-            Save Profile
-
-        </button>
-
-    </div>
+    </main>
 
 </div>
 
-<script src="profile.js"></script>
+<script type="module" src="profile.js"></script>
 
 </body>
-
 
 </html>

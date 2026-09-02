@@ -1,307 +1,193 @@
-// ======================================
-// Load Quantitative by Default
-// ======================================
+import { initAuthGuard } from "./auth-guard.js";
+
+// Initialize Auth Guard
+initAuthGuard({
+    requireAuth: true,
+    redirectIfAuth: false
+});
+
+let currentCategory = "Quantitative Aptitude";
 
 window.onload = function () {
     loadCategory("Quantitative Aptitude");
+    setupModal();
 };
 
-// ======================================
-// Load Category
-// ======================================
+window.loadCategory = loadCategory;
+window.searchTopic = searchTopic;
+window.watchVideo = watchVideo;
+window.viewNotes = viewNotes;
+window.practiceQuestions = practiceQuestions;
+window.takeQuiz = takeQuiz;
 
 function loadCategory(category) {
-
+    currentCategory = category;
     const container = document.getElementById("topicContainer");
+    if (!container) return;
+
+    // Update active tab styling
+    document.querySelectorAll(".cat-btn").forEach((btn) => {
+        if (btn.innerText.includes(category)) {
+            btn.classList.add("active");
+        } else {
+            btn.classList.remove("active");
+        }
+    });
 
     container.innerHTML = "";
+    const topics = typeof aptitudeData !== "undefined" ? aptitudeData[category] : null;
 
-    const topics = aptitudeData[category];
+    if (!topics || topics.length === 0) {
+        container.innerHTML = `<div class="empty-state"><h2>No topics found for ${category}.</h2></div>`;
+        return;
+    }
 
-    topics.forEach(topic => {
-
-        let card = document.createElement("div");
-
-        card.className = "topic-card";
-
-        let formulas = "";
-
-        if (topic.formulas) {
-
-            formulas = `
+    topics.forEach((topic) => {
+        let formulasHTML = "";
+        if (topic.formulas && topic.formulas.length > 0) {
+            formulasHTML = `
                 <div class="formula-box">
-                    <h3>📖 Important Formulas</h3>
+                    <h3><i class="fa-solid fa-square-root-variable"></i> Key Formulas & Equations</h3>
                     <ul>
-                        ${topic.formulas.map(f => `<li>${f}</li>`).join("")}
+                        ${topic.formulas.map((f) => `<li>${f}</li>`).join("")}
                     </ul>
                 </div>
             `;
         }
 
-        let tricks = "";
-
-        if (topic.tricks) {
-
-            tricks = `
+        let tricksHTML = "";
+        if (topic.tricks && topic.tricks.length > 0) {
+            tricksHTML = `
                 <div class="trick-box">
-                    <h3>⚡ Tricks</h3>
+                    <h3><i class="fa-solid fa-bolt"></i> Shortcut Tricks & Patterns</h3>
                     <ul>
-                        ${topic.tricks.map(t => `<li>${t}</li>`).join("")}
+                        ${topic.tricks.map((t) => `<li>${t}</li>`).join("")}
                     </ul>
                 </div>
             `;
         }
 
-        let tips = "";
-
-        if (topic.tips) {
-
-            tips = `
-                <div class="trick-box">
-                    <h3>💡 Tips</h3>
+        let tipsHTML = "";
+        if (topic.tips && topic.tips.length > 0) {
+            tipsHTML = `
+                <div class="tip-box">
+                    <h3><i class="fa-solid fa-lightbulb"></i> Tips & Strategies</h3>
                     <ul>
-                        ${topic.tips.map(t => `<li>${t}</li>`).join("")}
+                        ${topic.tips.map((t) => `<li>${t}</li>`).join("")}
                     </ul>
                 </div>
             `;
         }
 
+        let practiceHTML = "";
+        if (topic.practice && topic.practice.length > 0) {
+            practiceHTML = `
+                <div class="practice-box">
+                    <h3><i class="fa-solid fa-pencil"></i> Practice Links</h3>
+                    <ul>
+                        ${topic.practice.map((p) => `<li><i class="fa-solid fa-arrow-up-right-from-square"></i> ${p}</li>`).join("")}
+                    </ul>
+                </div>
+            `;
+        }
+
+        const card = document.createElement("div");
+        card.className = "topic-card";
         card.innerHTML = `
-
-            <h2>📘 ${topic.title}</h2>
-
-            ${formulas}
-
-            ${tricks}
-
-            ${tips}
-
-            <div class="button-group">
-
-                <button class="youtube"
-                    onclick="watchVideo('${topic.youtube}')">
-
-                    🎥 Watch Tutorial
-
-                </button>
-
-                <button class="notes"
-                    onclick="viewNotes('${topic.title}')">
-
-                    📄 Notes
-
-                </button>
-
-                <button class="practice"
-                    onclick="practiceQuestions('${topic.title}')">
-
-                    💻 Practice
-
-                </button>
-
-                <button class="quiz"
-                    onclick="takeQuiz('${topic.title}')">
-
-                    🧪 Quiz
-
-                </button>
-
-                <button class="complete"
-                    onclick="markCompleted('${topic.title}')">
-
-                    ✔ Mark Complete
-
-                </button>
-
+            <div class="topic-card-header">
+                <h2><i class="fa-solid fa-book"></i> ${topic.title}</h2>
             </div>
 
+            ${formulasHTML}
+            ${tricksHTML}
+            ${tipsHTML}
+            ${practiceHTML}
+
+            <div class="button-group">
+                <button class="btn btn-youtube" onclick="watchVideo('${topic.youtube || topic.title}')">
+                    <i class="fa-brands fa-youtube"></i> Watch Tutorial
+                </button>
+                <button class="btn btn-notes" onclick="viewNotes('${escapeHtml(topic.title)}')">
+                    <i class="fa-solid fa-file-lines"></i> Quick Notes
+                </button>
+                <button class="btn btn-practice" onclick="practiceQuestions('${escapeHtml(topic.title)}')">
+                    <i class="fa-solid fa-laptop-code"></i> Practice
+                </button>
+                <button class="btn btn-quiz" onclick="takeQuiz('${escapeHtml(topic.title)}')">
+                    <i class="fa-solid fa-vial"></i> Take Quiz
+                </button>
+            </div>
         `;
 
         container.appendChild(card);
-
     });
-
 }
-
-// ======================================
-// Search Topic
-// ======================================
 
 function searchTopic() {
-
-    const keyword =
-        document.getElementById("searchTopic")
-        .value
-        .toLowerCase();
-
-    const container = document.getElementById("topicContainer");
-
-    const cards = container.getElementsByClassName("topic-card");
-
-    for (let card of cards) {
-
-        const title =
-            card.querySelector("h2")
-            .innerText
-            .toLowerCase();
-
-        if (title.includes(keyword)) {
-
-            card.style.display = "block";
-
-        } else {
-
-            card.style.display = "none";
-
-        }
-
-    }
-
+    const keyword = document.getElementById("searchTopic").value.toLowerCase();
+    document.querySelectorAll(".topic-card").forEach((card) => {
+        const text = card.innerText.toLowerCase();
+        card.style.display = text.includes(keyword) ? "block" : "none";
+    });
 }
-
-// ======================================
-// Watch Tutorial
-// ======================================
 
 function watchVideo(videoName) {
-
     const query = encodeURIComponent(videoName);
-
-    window.open(
-        "https://www.youtube.com/results?search_query=" + query,
-        "_blank"
-    );
-
+    window.open("https://www.youtube.com/results?search_query=" + query, "_blank");
 }
 
-// ======================================
-// Notes
-// ======================================
-
-function viewNotes(topic){
-
-    const notes = {
-
-        "Profit & Loss": `
-        <h2>📄 Profit & Loss Notes</h2>
-
-        <p><b>Cost Price (CP):</b> Buying Price</p>
-
-        <p><b>Selling Price (SP):</b> Selling Price</p>
-
-        <h3>Formulas</h3>
-
-        <ul>
-
-            <li>Profit = SP - CP</li>
-
-            <li>Loss = CP - SP</li>
-
-            <li>Profit % = (Profit/CP) × 100</li>
-
-            <li>Loss % = (Loss/CP) × 100</li>
-
-        </ul>
-        `,
-
-        "Percentage":`
-        <h2>📄 Percentage Notes</h2>
-
-        <ul>
-
-        <li>Percentage=(Value/Total)×100</li>
-
-        <li>Increase % Formula</li>
-
-        <li>Decrease % Formula</li>
-
-        </ul>
-        `
-
-    };
-
-    document.getElementById("popupContent").innerHTML =
-    notes[topic] || "<h2>Notes Coming Soon</h2>";
-
-    document.getElementById("popup").style.display="flex";
-
+function practiceQuestions(topic) {
+    window.open("https://www.indiabix.com/aptitude/questions-and-answers/", "_blank");
 }
 
+function viewNotes(topicTitle) {
+    const topics = typeof aptitudeData !== "undefined" ? aptitudeData[currentCategory] : null;
+    const topic = topics ? topics.find((t) => t.title === topicTitle) || topics[0] : null;
 
+    const modal = document.getElementById("notesModal");
+    const modalTitle = document.getElementById("notesModalTitle");
+    const modalBody = document.getElementById("notesModalBody");
 
-// ======================================
-// Practice
-// ======================================
-
-function practiceQuestions(topic){
-
-    const practiceLinks={
-
-        "Profit & Loss":
-        "https://www.indiabix.com/aptitude/profit-and-loss/",
-
-        "Percentage":
-        "https://www.indiabix.com/aptitude/percentage/",
-
-        "Number System":
-        "https://www.indiabix.com/aptitude/numbers/"
-
-    };
-
-    window.open(practiceLinks[topic],"_blank");
-
-}
-
-
-
-// ======================================
-// Quiz
-// ======================================
-
-
-
-function takeQuiz(topic){
-
-    console.log("Saving topic:", topic);
-
-    localStorage.setItem("selectedTopic", topic);
-
-    window.location.href = "quiz.html";
-
-}
-// ======================================
-// Mark Completed
-// ======================================
-
-function markCompleted(topic){
-
-    let completed =
-    JSON.parse(localStorage.getItem("completedTopics")) || [];
-
-    if(!completed.includes(topic)){
-
-        completed.push(topic);
-
-        localStorage.setItem(
-        "completedTopics",
-        JSON.stringify(completed));
-
-        const buttons =
-        document.querySelectorAll(".complete");
-
-        buttons.forEach(btn=>{
-
-            if(btn.parentElement.parentElement
-            .querySelector("h2").innerText.includes(topic)){
-
-                btn.innerHTML="✅ Completed";
-
-                btn.style.background="#28a745";
-
-            }
-
-        });
-
+    if (topic && modal) {
+        modalTitle.textContent = topic.title;
+        let content = `<h4>📖 Overview:</h4><p>Master placement concepts for <strong>${topic.title}</strong>.</p>`;
+        if (topic.formulas) {
+            content += `<h4>📐 Formulas:</h4><ul>${topic.formulas.map((f) => `<li>${f}</li>`).join("")}</ul>`;
+        }
+        if (topic.tricks) {
+            content += `<h4>⚡ Shortcuts:</h4><ul>${topic.tricks.map((t) => `<li>${t}</li>`).join("")}</ul>`;
+        }
+        if (topic.tips) {
+            content += `<h4>💡 Strategy:</h4><ul>${topic.tips.map((t) => `<li>${t}</li>`).join("")}</ul>`;
+        }
+        modalBody.innerHTML = content;
+        modal.style.display = "flex";
     }
+}
 
+function takeQuiz(topic) {
+    localStorage.setItem("selectedTopic", topic);
+    localStorage.setItem("selectedCategory", "Aptitude");
+    window.location.href = "quiz.html";
+}
+
+function setupModal() {
+    const modal = document.getElementById("notesModal");
+    const closeBtn = document.getElementById("closeNotesModal");
+    if (closeBtn && modal) {
+        closeBtn.onclick = () => (modal.style.display = "none");
+        window.addEventListener("click", (e) => {
+            if (e.target === modal) modal.style.display = "none";
+        });
+    }
+}
+
+function escapeHtml(str) {
+    if (!str) return "";
+    return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
 }

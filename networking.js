@@ -1,261 +1,142 @@
-// =====================================
-// Current Topic
-// =====================================
+import { initAuthGuard } from "./auth-guard.js";
 
-let currentTopic = "Introduction to Computer Networks";
-
-// =====================================
-// Load Default Topic
-// =====================================
+// Initialize Auth Guard
+initAuthGuard({
+    requireAuth: true,
+    redirectIfAuth: false
+});
 
 window.onload = function () {
-
     loadTopic();
-
+    setupModal();
 };
 
-// =====================================
-// Load Topic
-// =====================================
+window.loadTopic = loadTopic;
+window.searchTopic = searchTopic;
+window.watchVideo = watchVideo;
+window.practiceNetworking = practiceNetworking;
+window.viewTopicNotes = viewTopicNotes;
+window.takeQuiz = takeQuiz;
 
 function loadTopic() {
-
-    currentTopic =
-        document.getElementById("topicSelect").value;
-
-    const topics = networkingData[currentTopic];
-
-    const container =
-        document.getElementById("topicContainer");
+    const topicSelect = document.getElementById("topicSelect");
+    if (!topicSelect) return;
+    const topic = topicSelect.value;
+    const data = typeof networkingData !== "undefined" ? networkingData[topic] : null;
+    const container = document.getElementById("topicContainer");
+    if (!container) return;
 
     container.innerHTML = "";
 
-    if (!topics || topics.length === 0) {
-
-        container.innerHTML =
-            "<h2>No Data Available</h2>";
-
-        updateProgress();
-
+    if (!data || data.length === 0) {
+        container.innerHTML = `<div class="empty-state"><h2>No content available for ${topic} yet.</h2></div>`;
         return;
-
     }
 
-    const completed =
-        JSON.parse(localStorage.getItem("networkingCompleted"))
-        || [];
-
-    topics.forEach((topic) => {
-
-        const isCompleted =
-            completed.includes(topic.title);
+    data.forEach((item) => {
+        const interviewList = item.interview
+            ? item.interview.map((q) => `<li><i class="fa-solid fa-circle-question"></i> ${q}</li>`).join("")
+            : "";
 
         container.innerHTML += `
+            <div class="topic-card">
+                <div class="topic-card-header">
+                    <h2><i class="fa-solid fa-network-wired"></i> ${item.title}</h2>
+                </div>
 
-        <div class="topic-card">
+                <div class="note-box">
+                    <h3><i class="fa-solid fa-book-open"></i> Key Concepts & Revision Notes</h3>
+                    <ul>
+                        ${item.notes.map((note) => `<li>${note}</li>`).join("")}
+                    </ul>
+                </div>
 
-            <h2>${topic.title}</h2>
+                <div class="interview-box">
+                    <h3><i class="fa-solid fa-comments"></i> Top Interview Questions</h3>
+                    <ul>
+                        ${interviewList}
+                    </ul>
+                </div>
 
-            <div class="note-box">
-
-                <h3>📖 Important Notes</h3>
-
-                <ul>
-
-                    ${topic.notes.map(note =>
-                        `<li>${note}</li>`).join("")}
-
-                </ul>
-
+                <div class="button-group">
+                    <button class="btn btn-youtube" onclick="watchVideo('${item.youtube || item.title}')">
+                        <i class="fa-brands fa-youtube"></i> Watch Tutorial
+                    </button>
+                    <button class="btn btn-practice" onclick="practiceNetworking()">
+                        <i class="fa-solid fa-code"></i> Practice
+                    </button>
+                    <button class="btn btn-notes" onclick="viewTopicNotes('${escapeHtml(item.title)}')">
+                        <i class="fa-solid fa-file-lines"></i> Full Notes
+                    </button>
+                    <button class="btn btn-quiz" onclick="takeQuiz('${escapeHtml(item.title)}')">
+                        <i class="fa-solid fa-vial"></i> Take Quiz
+                    </button>
+                </div>
             </div>
-
-            <div class="interview-box">
-
-                <h3>❓ Interview Questions</h3>
-
-                <ul>
-
-                    ${topic.interview.map(question =>
-                        `<li>${question}</li>`).join("")}
-
-                </ul>
-
-            </div>
-
-            <div class="button-group">
-
-                <button
-                    class="youtube"
-                    onclick="watchVideo('${topic.youtube}')">
-
-                    🎥 Watch Tutorial
-
-                </button>
-
-                <button
-                    class="notes"
-                    onclick="downloadNotes('${topic.title}')">
-
-                    📄 Notes
-
-                </button>
-
-                <button
-                    class="mcq"
-                    onclick="startQuiz('${topic.title}')">
-
-                    📝 MCQs
-
-                </button>
-
-            </div>
-
-        </div>
-
         `;
-
     });
-
-    updateProgress();
-
 }
-
-// =====================================
-// Search
-// =====================================
 
 function searchTopic() {
-
-    const keyword =
-        document.getElementById("searchTopic")
-        .value
-        .toLowerCase();
-
-    document
-        .querySelectorAll(".topic-card")
-        .forEach(card => {
-
-            const title =
-                card.querySelector("h2")
-                .innerText
-                .toLowerCase();
-
-            card.style.display =
-                title.includes(keyword)
-                    ? "block"
-                    : "none";
-
-        });
-
+    const keyword = document.getElementById("searchTopic").value.toLowerCase();
+    document.querySelectorAll(".topic-card").forEach((card) => {
+        const text = card.innerText.toLowerCase();
+        card.style.display = text.includes(keyword) ? "block" : "none";
+    });
 }
 
-// =====================================
-// Watch Tutorial
-// =====================================
-
-function watchVideo(video) {
-
-    const query =
-        encodeURIComponent(video);
-
-    window.open(
-
-        "https://www.youtube.com/results?search_query=" + query,
-
-        "_blank"
-
-    );
-
+function watchVideo(query) {
+    window.open("https://www.youtube.com/results?search_query=" + encodeURIComponent(query), "_blank");
 }
 
-// =====================================
-// Download Notes
-// =====================================
-
-function downloadNotes(topic) {
-
-    alert(topic + " Notes Coming Soon!");
-
+function practiceNetworking() {
+    window.open("https://www.geeksforgeeks.org/computer-network-tutorials/", "_blank");
 }
 
-// =====================================
-// MCQ
-// =====================================
+function viewTopicNotes(title) {
+    const topic = document.getElementById("topicSelect").value;
+    const items = typeof networkingData !== "undefined" ? networkingData[topic] : null;
+    const item = items ? items.find((i) => i.title === title) || items[0] : null;
 
-function startQuiz(topic) {
+    const modal = document.getElementById("notesModal");
+    const modalTitle = document.getElementById("notesModalTitle");
+    const modalBody = document.getElementById("notesModalBody");
 
-    localStorage.setItem(
-        "networkTopic",
-        topic
-    );
-
-    alert("Networking Quiz Coming Soon!");
-
-}
-
-// =====================================
-// Interview
-// =====================================
-
-function showInterview(topic) {
-
-    alert(
-        "Interview Questions are already shown above."
-    );
-
-}
-
-// =====================================
-// Mark Complete
-// =====================================
-
-function markCompleted(topic) {
-
-    let completed =
-        JSON.parse(localStorage.getItem("networkingCompleted"))
-        || [];
-
-    if (!completed.includes(topic)) {
-
-        completed.push(topic);
-
-        localStorage.setItem(
-
-            "networkingCompleted",
-
-            JSON.stringify(completed)
-
-        );
-
+    if (item && modal) {
+        modalTitle.textContent = item.title;
+        modalBody.innerHTML = `
+            <h4>📌 Core Concepts:</h4>
+            <ul>${item.notes.map((n) => `<li>${n}</li>`).join("")}</ul>
+            <h4>❓ Interview Questions:</h4>
+            <ul>${item.interview.map((q) => `<li><strong>${q}</strong></li>`).join("")}</ul>
+        `;
+        modal.style.display = "flex";
     }
-
-    loadTopic();
-
 }
 
-// =====================================
-// Progress
-// =====================================
+function takeQuiz(topic) {
+    localStorage.setItem("selectedTopic", topic);
+    localStorage.setItem("selectedCategory", "Computer Networks");
+    window.location.href = "quiz.html";
+}
 
-function updateProgress() {
+function setupModal() {
+    const modal = document.getElementById("notesModal");
+    const closeBtn = document.getElementById("closeNotesModal");
+    if (closeBtn && modal) {
+        closeBtn.onclick = () => (modal.style.display = "none");
+        window.addEventListener("click", (e) => {
+            if (e.target === modal) modal.style.display = "none";
+        });
+    }
+}
 
-    const total =
-        Object.keys(networkingData).length;
-
-    
-
-    const percent =
-        (completed.length / total) * 100;
-
-    document.getElementById("progressBar")
-        .style.width =
-        percent + "%";
-
-    document.getElementById("progressText")
-        .innerText =
-        completed.length +
-        " / " +
-        total +
-        " Completed";
-
+function escapeHtml(str) {
+    if (!str) return "";
+    return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
 }

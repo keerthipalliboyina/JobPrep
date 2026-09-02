@@ -2,167 +2,128 @@
 <html lang="en">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobPrep | OOPS (Object Oriented Programming)</title>
 
-<meta charset="UTF-8">
-
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0">
-
-<title>JobPrep | OOPS</title>
-
-<link rel="stylesheet" href="oops.css">
-
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
+    <link rel="stylesheet" href="oops.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body>
 
 <div class="container">
 
-<!-- ================= SIDEBAR ================= -->
+    <!-- ================= SIDEBAR ================= -->
 
-<aside class="sidebar">
+    <aside class="sidebar">
 
-<div class="logo">
+        <div class="logo">
+            <h2><i class="fa-solid fa-graduation-cap"></i> JobPrep</h2>
+        </div>
 
-<h2>JobPrep</h2>
+        <ul>
+            <li><a href="home.html"><i class="fa-solid fa-house"></i> Home</a></li>
+            <li><a href="companies.html"><i class="fa-solid fa-building"></i> Companies</a></li>
+            <li><a href="aptitude.html"><i class="fa-solid fa-calculator"></i> Aptitude</a></li>
+            <li><a href="coding.html"><i class="fa-solid fa-code"></i> Coding</a></li>
+            <li><a href="networking.html"><i class="fa-solid fa-network-wired"></i> Networking</a></li>
+            <li><a href="os.html"><i class="fa-solid fa-desktop"></i> Operating System</a></li>
+            <li><a href="sql.html"><i class="fa-solid fa-database"></i> SQL</a></li>
+            <li class="active"><a href="oops.html"><i class="fa-solid fa-mug-hot"></i> OOPS</a></li>
+        </ul>
 
-</div>
+    </aside>
 
-<ul>
+    <!-- ================= MAIN CONTENT ================= -->
 
-<li><a href="home.html"><i class="fa-solid fa-house"></i> Home</a></li>
+    <main class="main-content">
 
-<li><a href="companies.html"><i class="fa-solid fa-building"></i> Companies</a></li>
+        <!-- HEADER -->
+        <header class="header">
+            <div class="left-header">
+                <button id="sidebarToggle" class="sidebar-toggle-btn" aria-label="Toggle Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <h2>☕ OOPS (Object Oriented Programming) Preparation</h2>
+            </div>
 
-<li><a href="aptitude.html"><i class="fa-solid fa-calculator"></i> Aptitude</a></li>
+            <div class="profile-menu">
+                <button id="profileBtn" class="profile-btn">
+                    <i class="fa-solid fa-user-circle"></i>
+                    <span id="username">Student</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div id="dropdown" class="dropdown">
+                    <a href="profile.html"><i class="fa-solid fa-user"></i> Profile</a>
+                    <a href="#" class="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+                </div>
+            </div>
+        </header>
 
-<li><a href="coding.html"><i class="fa-solid fa-code"></i> Coding</a></li>
+        <p class="subtitle">
+            Master the 4 pillars of OOPS, Inheritance, Polymorphism, Abstraction, Encapsulation, and Java Interview Questions.
+        </p>
 
-<li><a href="networking.html"><i class="fa-solid fa-network-wired"></i> Networking</a></li>
+        <!-- CONTROLS BAR -->
+        <div class="controls-bar">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input
+                    type="text"
+                    id="searchTopic"
+                    placeholder="Search OOPS Topic or Concept..."
+                    onkeyup="searchTopic()">
+            </div>
 
-<li><a href="os.html"><i class="fa-solid fa-desktop"></i> Operating System</a></li>
+            <div class="topic-select">
+                <label for="topicSelect">Select Topic:</label>
+                <select id="topicSelect" onchange="loadTopic()">
+                    <option>Introduction to OOPS</option>
+                    <option>Class & Object</option>
+                    <option>Constructors</option>
+                    <option>Types of Constructors</option>
+                    <option>Encapsulation</option>
+                    <option>Abstraction</option>
+                    <option>Inheritance</option>
+                    <option>Types of Inheritance</option>
+                    <option>Polymorphism</option>
+                    <option>Method Overloading</option>
+                    <option>Method Overriding</option>
+                    <option>Interfaces</option>
+                    <option>Abstract Classes</option>
+                    <option>Static Keyword</option>
+                    <option>Final Keyword</option>
+                    <option>this & super Keyword</option>
+                    <option>Exception Handling</option>
+                    <option>Garbage Collection</option>
+                    <option>SOLID Principles</option>
+                    <option>Interview Questions</option>
+                </select>
+            </div>
+        </div>
 
-<li><a href="sql.html"><i class="fa-solid fa-database"></i> SQL</a></li>
+        <!-- TOPIC CONTENT -->
+        <div id="topicContainer"></div>
 
-<li class="active">
-<a href="oops.html">
-<i class="fa-solid fa-mug-hot"></i>
-OOPS
-</a>
-</li>
-
-</ul>
-
-</aside>
-
-<!-- ================= MAIN ================= -->
-
-<main class="main-content">
-
-<div class="header">
-
-<h1>☕ OOPS Preparation</h1>
-
-<p>
-
-Master Object Oriented Programming Concepts for Interviews.
-
-</p>
-
-</div>
-
-<!-- Search -->
-
-<div class="search-box">
-
-<input
-
-type="text"
-
-id="searchTopic"
-
-placeholder="Search OOPS Topic..."
-
-onkeyup="searchTopic()">
-
-</div>
-
-<!-- Topic Select -->
-
-<div class="topic-select">
-
-<label>
-
-Select OOPS Topic
-
-</label>
-
-<select
-
-id="topicSelect"
-
-onchange="loadTopic()">
-
-<option>Introduction to OOPS</option>
-
-<option>Class & Object</option>
-
-<option>Constructors</option>
-
-<option>Types of Constructors</option>
-
-<option>Encapsulation</option>
-
-<option>Abstraction</option>
-
-<option>Inheritance</option>
-
-<option>Types of Inheritance</option>
-
-<option>Polymorphism</option>
-
-<option>Method Overloading</option>
-
-<option>Method Overriding</option>
-
-<option>Interfaces</option>
-
-<option>Abstract Classes</option>
-
-<option>Static Keyword</option>
-
-<option>Final Keyword</option>
-
-<option>this & super Keyword</option>
-
-<option>Exception Handling</option>
-
-<option>Garbage Collection</option>
-
-<option>SOLID Principles</option>
-
-<option>Interview Questions</option>
-
-</select>
+    </main>
 
 </div>
 
-<!-- Content -->
-
-<div id="topicContainer">
-
-</div>
-
-</main>
-
+<!-- Interactive Notes Modal -->
+<div id="notesModal" class="modal-backdrop">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="notesModalTitle">OOPS Topic Notes</h3>
+            <button type="button" class="close-modal-btn" id="closeNotesModal">&times;</button>
+        </div>
+        <div class="modal-body" id="notesModalBody"></div>
+    </div>
 </div>
 
 <script src="oopsData.js"></script>
-
-<script src="oops.js"></script>
+<script type="module" src="oops.js"></script>
 
 </body>
 
